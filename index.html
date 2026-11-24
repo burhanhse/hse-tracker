@@ -961,6 +961,7 @@ th.mx-cat-opal{box-shadow:inset 0 3px 0 var(--cat-1);} th.mx-cat-client{box-shad
 .rc-chip{display:inline-block; font-size:11.5px; padding:2px 8px; margin:2px 4px 2px 0; border-radius:999px; background:var(--muted-bg); color:var(--ink);} .rc-chip b{color:var(--ok);} .rc-chip.neg b{color:var(--danger);}
 .pc-tiles{display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:8px; margin-bottom:10px;} .pc-tile{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; gap:2px;} .pc-tile strong{font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums;}
 .ind-kinds .seg-btn.active .wsub{color:inherit; opacity:.75;}
+.ck-eqauto{display:flex; gap:8px 12px; align-items:center; flex-wrap:wrap; margin:-2px 0 8px; font-size:12.5px; color:var(--ink);} .ck-eqauto .btn{margin-left:auto;} .ck-eq tr.ck-eq-auto td{background:color-mix(in srgb, var(--accent) 7%, transparent);}
 .ppe-imp-bar{display:flex; gap:10px 18px; align-items:center; flex-wrap:wrap; margin:-2px 0 10px;} .ppe-imp-bar select{width:auto;} .ppe-imp-t td{vertical-align:top;} .ppe-imp-t tr.off td{opacity:.5;}
 .ppe-imp-t select, .ppe-imp-t input[type=date]{min-width:150px; width:100%;} .ppe-imp-it{display:flex; gap:6px; align-items:center; margin:0 0 4px; flex-wrap:wrap;} .ppe-imp-it.off{opacity:.5;}
 .ppe-imp-it select{flex:1 1 150px; min-width:140px;} .ppe-imp-it input[data-pi-size]{width:64px;} .ppe-imp-it input[type=number]{width:56px;} .t-danger{color:var(--danger);}
@@ -3185,7 +3186,7 @@ function startSettingsData(){
 /* Batch 31: an old copy of the tracker left open (another tab / phone) must not overwrite newer settings.
    1) Every few minutes the page checks whether a newer version is on GitHub → banner "Refresh".
    2) Settings forms remember the version they were opened on; if someone saved in between, the save is refused. */
-const APP_BUILD='b158';
+const APP_BUILD='b159';
 let appOutdated=false;
 // Batch 36: light version check — a tiny HEAD request (file fingerprint); the full page is downloaded only when it changed
 let _verTag=null, _verLast=0;
@@ -9348,12 +9349,38 @@ function ptwTodayRender(){ const el=document.getElementById('ptwTodaySite'); if(
     ${ptwCounters(S, 'this month')}${rows?`<div style="margin-top:8px;">${rows}</div>`:'<p class="wsub" style="margin:6px 0 0;">No open permits on any project.</p>'}</div>`; }
 document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-ptw-goto]'); if(!b) return; const n=document.querySelector('.sidenav-btn[data-section="ptw"]'); if(n) n.click(); });
 
+/* ---- Batch 159: vehicle checklist — "Safety equipment in the vehicle" filled from Plant & Equipment (items located inside the vehicle):
+   quantity (in service), earliest expiry, suggested result and remarks (serial nos. / problems). Rows are matched by their label. ---- */
+const CK_VEH_EQ_RULES=[
+  {re:/fire ext/i, m:e=>e.category==='extinguishers', need:1, sc:2},
+  {re:/first aid/i, m:e=>e.category==='firstAid' || (e.category==='vehKit' && /first aid/i.test(e.kitType||'')), need:1, sc:1},
+  {re:/triangle/i, m:e=>e.category==='vehKit' && e.kitType==='Warning triangle', need:2, sc:2},
+  {re:/jack/i, m:e=>e.category==='vehKit' && /jack/i.test(e.kitType||''), need:1, sc:0},
+  {re:/chock|stopper/i, m:e=>e.category==='vehKit' && e.kitType==='Wheel chocks', need:1, sc:2},
+  {re:/h2s/i, m:e=>e.category==='calibration' && /gas detector|h2s/i.test(e.instType||e.name||''), need:0, sc:2},
+  {re:/breathing|nh-?15|escape/i, m:e=>e.category==='nh15' || e.category==='escapeCyl' || (e.category==='vehKit' && /nh-?15|escape/i.test(e.kitType||'')), need:0, sc:2},
+  {re:/harness/i, m:e=>e.category==='harness', need:0, sc:2}];
+function ckVehOf(r){ const ref=inspRefOf(r); if(String(ref).startsWith('veh:')) return vehicles.find(v=>v.id===ref.slice(4) && !v.deleted)||null;
+  const n=inspNorm((r.ckH||{}).veh||r.subject||''); return n ? vehicles.find(v=>!v.deleted && inspNorm(v.vehicleNumber)===n)||null : null; }
+function ckVehEqAuto(v, label){ const R=CK_VEH_EQ_RULES.find(x=>x.re.test(label)); if(!v || !R) return null;
+  const L=equipInVeh(v.id).filter(R.m), q=e=>e.category==='vehKit'?Math.max(1, Math.round(Number(e.qty)||1)):1, t=localToday();
+  const good=L.filter(e=>(e.condition||'In service')==='In service' && !(e.expiry && e.expiry<t)), exp=L.filter(e=>e.expiry && e.expiry<t), bad=L.filter(e=>(e.condition||'In service')!=='In service');
+  const n=good.reduce((a,e)=>a+q(e),0), scaf=vehDivOf(v)==='Scaffolding', need=scaf&&R.sc?R.sc:R.need;
+  const dates=L.map(e=>e.expiry).filter(Boolean).sort(), soon=dates[0]||'';
+  const r= !L.length ? (need?'no':'na') : (exp.length||bad.length||n<need) ? 'no' : 'ok';
+  const probs=[exp.length?`${exp.length} expired`:'', bad.length?`${bad.length} ${bad.length===1?bad[0].condition.toLowerCase():'not in service'}`:'', n<need?`${need-n} missing (need ${need})`:''].filter(Boolean);
+  const ids=L.map(e=>e.serial).filter(Boolean).sort();
+  const rm=!L.length ? (need?`Not recorded inside the vehicle — need ${need}`:'') : [probs.join(', '), ids.length?'S/N '+ids.join(', '):''].filter(Boolean).join(' · ');
+  return {q:L.length?String(n):'0', d:soon?isoToDmy(soon)+(dates.length>1?' (earliest)':''):'', r, rm, n:L.length}; }
+function ckVehEqFill(T, v){ return (T.eq&&T.eq.items||[]).map(([l])=>{ const a=ckVehEqAuto(v, l); if(!a) return {}; const o={q:a.q, r:a.r}; if(a.d) o.d=a.d; if(a.rm) o.rm=a.rm.slice(0,80); return o; }); }
 /* ---- Batch 100: the form for Burhan checklists (inside the inspection drawer) ---- */
 let ckUi={id:'', pad:''};
 function ckFormHtml(r, cl){
   const T=cl.bhn, ed=canEdit(), H=r.ckH||{}, a=r.answers||{}, cm=r.comments||{}, vals=r.values||{}, C=T.cols||['OK','Not OK','N/A'];
   if(ckUi.id!==r.id) ckUi={id:r.id, pad:''};
-  const ppe=r.ckPpe||T.ppe||[], eq=r.ckEq||[], next=ckNext(r);
+  const ppe=r.ckPpe||T.ppe||[], next=ckNext(r);
+  const vAuto=T.eq && T.key==='veh' ? ckVehOf(r) : null, auto=vAuto?ckVehEqFill(T, vAuto):[];   // Batch 159
+  const eq0=r.ckEq||[], eqEmpty=x=>!x || !(x.q||x.d||x.r||x.rm), eq=T.eq?T.eq.items.map((_,i)=>eqEmpty(eq0[i]) && ed && auto[i] ? {...auto[i], auto:true} : (eq0[i]||{})):eq0, nAuto=eq.filter(x=>x.auto).length;
   const hf=f=>{ const [k,l]=f, list=k==='veh'?'ckVehList':k==='driver'||k==='op'?'ckWkList':''; return `<label>${esc(l)}<input data-ckh="${k}" value="${esc(H[k]||(k===ckSubjKey(T)?r.subject||'':''))}" maxlength="80" ${list?`list="${list}"`:''} ${ed?'':'disabled'}></label>`; };
   let last=null, rows='';
   for(const it of ckItems(T)){ const i=it.n-1;
@@ -9367,7 +9394,7 @@ function ckFormHtml(r, cl){
   <form data-reg-custom="checklist" class="ck-form"><div class="ck-headline"><strong>${esc(T.title)}</strong> <span class="wsub">${esc(T.no)} · Rev ${T.yard?'00':'01'} · monthly — next inspection <b>${esc(isoToDmy(next)||'—')}</b></span></div>
     <div class="panel"><div class="form-grid">${T.head.map(hf).join('')}</div></div>
     ${T.ppe?`<div class="panel"><div class="subhead" style="margin-top:0;">PPE to be worn while using the machine</div><div class="ptw-ticks">${T.ppe.map(p=>`<label class="chk"><input type="checkbox" data-ck-ppe value="${esc(p)}" ${ppe.includes(p)?'checked':''} ${ed?'':'disabled'}> ${esc(p)}</label>`).join('')}</div></div>`:''}
-    ${T.eq?`<div class="panel"><div class="subhead" style="margin-top:0;">${esc(T.eq.title)}</div><div class="ptw-tbl-wrap"><table class="ptw-tbl ck-eq"><thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Result</th><th>Expiry / due date</th><th>Remarks</th></tr></thead><tbody>${T.eq.items.map(([l,hint],i)=>{ const x=eq[i]||{}; return `<tr><td>${i+1}</td><td>${esc(l)}</td><td><input data-cke="${i}|q" value="${esc(x.q||'')}" maxlength="6" style="max-width:60px;" ${ed?'':'disabled'}></td><td><select data-cke="${i}|r" ${ed?'':'disabled'}><option value="">—</option>${[['ok','OK'],['no','Not OK'],['na','N/A']].map(([v,t])=>`<option value="${v}" ${x.r===v?'selected':''}>${t}</option>`).join('')}</select></td><td><input data-cke="${i}|d" value="${esc(x.d||'')}" maxlength="30" placeholder="${esc(hint||'')}" ${ed?'':'disabled'}></td><td><input data-cke="${i}|rm" value="${esc(x.rm||'')}" maxlength="80" ${ed?'':'disabled'}></td></tr>`; }).join('')}</tbody></table></div></div>`:''}
+    ${T.eq?`<div class="panel"><div class="subhead" style="margin-top:0;">${esc(T.eq.title)}</div>${vAuto&&ed?`<div class="ck-eqauto">${ic('truck')} <span>${nAuto?`<b>${nAuto} row${nAuto===1?'':'s'} filled from Plant &amp; Equipment</b> — the items recorded inside <b>${esc(vAuto.vehicleNumber||'')}</b> (quantity in service, earliest expiry). Check them in the vehicle, change anything, then Save.`:`Quantity and expiry can be taken from the items recorded inside <b>${esc(vAuto.vehicleNumber||'')}</b> in Plant &amp; Equipment.`}</span><button type="button" class="btn btn-sm" data-ck-eqfill="1">↻ Fill again from the vehicle's equipment</button></div>`:''}<div class="ptw-tbl-wrap"><table class="ptw-tbl ck-eq"><thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Result</th><th>Expiry / due date</th><th>Remarks</th></tr></thead><tbody>${T.eq.items.map(([l,hint],i)=>{ const x=eq[i]||{}; return `<tr class="${x.auto?'ck-eq-auto':''}"><td>${i+1}</td><td>${esc(l)}</td><td><input data-cke="${i}|q" value="${esc(x.q||'')}" maxlength="6" style="max-width:60px;" ${ed?'':'disabled'}></td><td><select data-cke="${i}|r" ${ed?'':'disabled'}><option value="">—</option>${[['ok','OK'],['no','Not OK'],['na','N/A']].map(([v,t])=>`<option value="${v}" ${x.r===v?'selected':''}>${t}</option>`).join('')}</select></td><td><input data-cke="${i}|d" value="${esc(x.d||'')}" maxlength="30" placeholder="${esc(hint||'')}" ${ed?'':'disabled'}></td><td><input data-cke="${i}|rm" value="${esc(x.rm||'')}" maxlength="80" ${ed?'':'disabled'}></td></tr>`; }).join('')}</tbody></table></div></div>`:''}
     ${ed?`<div class="toolbar" style="margin:6px 0;"><button type="button" class="btn btn-sm" data-ck-allok="1">✓ Mark all unanswered as ${esc(C[0])}</button></div>`:''}
     <div class="ck-list">${rows}</div>
     <div class="panel" style="margin-top:10px;"><div class="subhead" style="margin-top:0;">Result</div>
@@ -9398,6 +9425,9 @@ async function ckBlankPdf(key){ if(!compPdfReady()) return; const T=CK_TPL.find(
 /* ---- due list: each item's last Burhan checklist + 1 month ---- */
 /* Batch 109: ckDueRows / ckTopHtml moved to the inspection module (one due list per item) */
 document.addEventListener('click', async e=>{
+  { const fb=e.target.closest && e.target.closest('[data-ck-eqfill]'); if(fb){ if(!canEdit() || activeReg!=='insp') return; const r=regCurrent(), T=r&&ckSnapOf(r), v=r&&ckVehOf(r); if(!T || !T.eq || !v) return;   // Batch 159
+    const f=fb.closest('.ck-form')||document; ckVehEqFill(T, v).forEach((o,i)=>{ for(const k of ['q','r','d','rm']){ const el=f.querySelector(`[data-cke="${i}|${k}"]`); if(el){ el.value=o[k]||''; el.dispatchEvent(new Event('input', {bubbles:true})); } } const tr=f.querySelector(`[data-cke="${i}|q"]`); if(tr && tr.closest('tr')) tr.closest('tr').classList.add('ck-eq-auto'); });
+    toast(`Filled from the equipment inside ${v.vehicleNumber||'the vehicle'} — check, then Save checklist`); return; } }
   const b=e.target.closest && e.target.closest('#ckBlankBtn,[data-ck-allok],[data-ck-sign],[data-ck-padcancel],[data-ck-padsave],[data-ck-mysig],[data-ck-unsign]'); if(!b || b.disabled) return; const D=b.dataset;
   if(b.id==='ckBlankBtn'){ const s=document.getElementById('ckBlankSel'); if(s) await ckBlankPdf(s.value); return; }
   if(!canEdit() || activeReg!=='insp') return; const r=regCurrent(); if(!r || !ckSnapOf(r)) return;
@@ -9895,7 +9925,7 @@ const CK_WORKPLACE=['No drop-offs or holes in the travel / work area','No bumps 
 const CK_TPL=[
  {key:'veh', no:'BHN-VH-CH-12', title:'Vehicle Inspection Checklist', short:'Vehicle',
   head:[['veh','Vehicle no.'],['model','Vehicle model / type'],['owner','Company / owner'],['loc','Project / location'],['driver','Driver name'],['km','Odometer (km)']],
-  eq:{title:'Safety equipment in the vehicle', items:[['Fire extinguisher','qty · expiry / next service'],['First aid box (complete, in date)','expiry'],['Warning triangles (2)',''],['Jack and wheel spanner',''],['Wheel chocks (wheel stopper)',''],['H2S personal monitor — H2S areas only','calibration due'],['Escape breathing set (NH-15 / 15-min) — H2S areas only','next inspection']]},
+  eq:{title:'Safety equipment in the vehicle', items:[['Fire extinguisher','qty · expiry / next service'],['First aid box (complete, in date)','expiry'],['Warning triangles (2)',''],['Jack and wheel spanner',''],['Wheel chocks (wheel stopper)',''],['H2S personal monitor — H2S areas only','calibration due'],['Escape breathing set (NH-15 / 15-min) — H2S areas only','next inspection'],['Full body harness — scaffolding vehicles','next inspection']]},
   secs:[['Driver cabin',['Cabin clean and tidy — no loose items (everything secured)','Air conditioning working','Dashboard gauges and warning lights working (speed, fuel, oil, temperature)','Brakes, parking brake, clutch and accelerator working properly','Steering in good condition (no excessive play)','Seat belts working on every seat (3-point / 2-point)','Seats in good condition and secure','Doors open, close and lock properly (front and rear)','Speed limit alarm working','Horn working']],
    ['Lights',['Headlights — high and low beam','Indicators / turn signals — front, rear, left and right','Beacon light clean and working','Tail lights and brake lights working, lenses not broken','Reverse lights working','Reverse alarm working and audible','Cabin and dashboard lights working','Fog lights working','Number plate lights working']],
    ['IVMS / DFMS monitoring',['IVMS working','DFMS (driver fatigue monitoring) working','IVMS / DFMS units fixed securely — stickers in place and readable']],
@@ -11648,7 +11678,8 @@ function inspPrefillH(T, it){ const h={}, has=k=>T.head.some(x=>x[0]===k), put=(
 let inspMaking=false;
 async function inspNewFor(ref, tplKey){ if(!canEdit() || inspMaking) return; const it=inspItemOf(ref); if(!it){ toast('Item not found'); return; }
   const t=localToday(), open=inspLinked(ref).find(r=>!inspDone(r) && r.date===t); if(open){ openRegDrawer('insp', open.id, 'checklist'); return; }   // one started today: carry on with it
-  inspMaking=true; try{ const tpl=tplKey||it.tpl; return await regCreate('insp', {item:ref, template:'bhn_'+tpl, subject:it.subject, date:t, projectId:it.projectId||'', inspector:plWho(), answers:{}, comments:{}}, 'checklist'); } finally{ inspMaking=false; } }
+  inspMaking=true; try{ const tpl=tplKey||it.tpl, T=CK_TPL.find(x=>x.key===tpl), eqf=(tpl==='veh' && it.kind==='veh' && T)?{ckEq:ckVehEqFill(T, it.v)}:{};   // Batch 159: vehicle equipment filled in
+    return await regCreate('insp', {item:ref, template:'bhn_'+tpl, subject:it.subject, date:t, projectId:it.projectId||'', inspector:plWho(), answers:{}, comments:{}, ...eqf}, 'checklist'); } finally{ inspMaking=false; } }
 /* ---- the vehicle round: after the vehicle checklist, the items inside it ---- */
 function inspRoundHtml(r){ const ref=inspRefOf(r); let vid=''; if(ref.startsWith('veh:')) vid=ref.slice(4); else if(ref.startsWith('eq:')){ const e=equipmentList.find(x=>x.id===ref.slice(3)); const l=e?equipLoc(e):''; if(l.startsWith('veh:')) vid=l.slice(4); }
   if(!vid) return ''; const v=vehicles.find(x=>x.id===vid); if(!v) return ''; let items=equipInVeh(vid); const t=localToday(), ed=canEdit();
