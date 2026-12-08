@@ -961,6 +961,8 @@ th.mx-cat-opal{box-shadow:inset 0 3px 0 var(--cat-1);} th.mx-cat-client{box-shad
 .rc-chip{display:inline-block; font-size:11.5px; padding:2px 8px; margin:2px 4px 2px 0; border-radius:999px; background:var(--muted-bg); color:var(--ink);} .rc-chip b{color:var(--ok);} .rc-chip.neg b{color:var(--danger);}
 .pc-tiles{display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:8px; margin-bottom:10px;} .pc-tile{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; gap:2px;} .pc-tile strong{font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums;}
 .ind-kinds .seg-btn.active .wsub{color:inherit; opacity:.75;}
+.iso-bar{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:0 0 12px;} .iso-acts{margin-left:auto; display:flex; gap:6px; flex-wrap:wrap;}
+.iso-t td{vertical-align:top;} .iso-t tr.iso-bad td:first-child{box-shadow:inset 3px 0 0 var(--danger);} .iso-t tr.iso-warn td:first-child{box-shadow:inset 3px 0 0 var(--warn);} .iso-t tr.iso-ok td:first-child{box-shadow:inset 3px 0 0 var(--ok);} .text-warn{color:var(--warn);}
 .ck-eqauto{display:flex; gap:8px 12px; align-items:center; flex-wrap:wrap; margin:-2px 0 8px; font-size:12.5px; color:var(--ink);} .ck-eqauto .btn{margin-left:auto;} .ck-eq tr.ck-eq-auto td{background:color-mix(in srgb, var(--accent) 7%, transparent);}
 .ppe-imp-bar{display:flex; gap:10px 18px; align-items:center; flex-wrap:wrap; margin:-2px 0 10px;} .ppe-imp-bar select{width:auto;} .ppe-imp-t td{vertical-align:top;} .ppe-imp-t tr.off td{opacity:.5;}
 .ppe-imp-t select, .ppe-imp-t input[type=date]{min-width:150px; width:100%;} .ppe-imp-it{display:flex; gap:6px; align-items:center; margin:0 0 4px; flex-wrap:wrap;} .ppe-imp-it.off{opacity:.5;}
@@ -1318,6 +1320,9 @@ label.ind-topic, .ind-ed label.hse-sig-file{flex-direction:row !important;} .ind
     <button type="button" class="sidenav-btn" data-section="aspects">Aspects &amp; Impacts</button>
     <button type="button" class="sidenav-btn" data-section="waste">Waste Log</button>
     <div class="nav-group">Assurance</div>
+    <button type="button" class="sidenav-btn" data-section="isoready">ISO Readiness</button>
+    <button type="button" class="sidenav-btn" data-section="isoctx">Context &amp; Parties</button>
+    <button type="button" class="sidenav-btn" data-section="isorisk">Risks &amp; Opportunities</button>
     <button type="button" class="sidenav-btn" data-section="objectives">Objectives &amp; KPIs</button>
     <button type="button" class="sidenav-btn" data-section="assurance">Assurance Plan</button>
     <button type="button" class="sidenav-btn" data-section="audits">Audits</button>
@@ -1326,6 +1331,11 @@ label.ind-topic, .ind-ed label.hse-sig-file{flex-direction:row !important;} .ind
     <button type="button" class="sidenav-btn" data-section="moc">Change (MOC)</button>
     <button type="button" class="sidenav-btn" data-section="legal">Legal Register</button>
     <button type="button" class="sidenav-btn" data-section="meetings">Meetings</button>
+    <button type="button" class="sidenav-btn" data-section="certs">Certificates &amp; Licences</button>
+    <div class="nav-group">Quality (ISO 9001)</div>
+    <button type="button" class="sidenav-btn" data-section="supp">Suppliers</button>
+    <button type="button" class="sidenav-btn" data-section="cfb">Customer Feedback</button>
+    <button type="button" class="sidenav-btn" data-section="ncr">Nonconformities (NCR)</button>
     <div class="nav-group">Documents</div>
     <button type="button" class="sidenav-btn" data-section="library">QHSE Library</button>
     <button type="button" class="sidenav-btn" data-section="activity">Activity Log</button>
@@ -2010,6 +2020,11 @@ label.ind-topic, .ind-ed label.hse-sig-file{flex-direction:row !important;} .ind
       </div>
     </main>
 
+    <main class="app-main" id="isoreadySection" hidden>
+      <div class="topbar"><div><h1>ISO Readiness</h1><p class="page-tagline"><span class="pt-co">Burhan Oil &amp; Trade Services</span><span class="pt-sep" aria-hidden="true"></span><span class="pt-slogan">ISO 9001 · ISO 14001 · ISO 45001 — evidence, clause by clause</span></p></div></div>
+      <div id="isoBody"><p class="wsub">Sign in to load…</p></div>
+    </main>
+
     <main class="app-main" id="calendarSection" hidden>
       <div class="topbar"><div><h1>Safety Calendar</h1><p class="page-tagline"><span class="pt-co">Burhan Oil &amp; Trade Services</span><span class="pt-sep" aria-hidden="true"></span><span class="pt-slogan">Plan · Campaign · Remember</span></p></div></div>
       <div id="calBody"><p class="wsub">Sign in to load…</p></div>
@@ -2434,7 +2449,7 @@ const PDF_DOCS={
   monthlyReport:{title:'Monthly HSE Report'}, yearlyReport:{title:'Yearly HSE Report'}, clientPack:{title:'HSE Monthly Report — Client'},
   incident:{title:'Incident Investigation Report'}, audit:{title:'Audit Report'}, assurance:{title:'HSE Assurance Plan'}, kpi:{title:'HSE KPI Scorecard'},
   actions:{title:'HSE Action Tracker'}, alert:{title:'Safety Alert'}, star:{title:'Safety Star Certificate'},
-  ppeList:{title:'Approved PPE List'}, ppeIssue:{title:'PPE Issue Record'}, ppeRegister:{title:'PPE Issue Register'}, drvInduction:{title:'Driver Road-Safety Induction'}, particip:{title:'Monthly HSE Participation Report'}, workerProfile:{title:'Employee HSE Record'}, vehicle:{title:'Vehicle HSE Record'}, site:{title:'Project HSE Record'},
+  ppeList:{title:'Approved PPE List'}, ppeIssue:{title:'PPE Issue Record'}, ppeRegister:{title:'PPE Issue Register'}, isoReady:{title:'ISO Readiness Report'}, drvInduction:{title:'Driver Road-Safety Induction'}, particip:{title:'Monthly HSE Participation Report'}, workerProfile:{title:'Employee HSE Record'}, vehicle:{title:'Vehicle HSE Record'}, site:{title:'Project HSE Record'},
   liftPlan:{title:'Lift Plan'}, scaffJob:{title:'Scaffolding Rig Up and Rig Down Form'}, vehInsp:{title:'Vehicle Inspection Checklist'}, tric:{title:'Toolbox Talk Record (TBT)'}, comp:{title:'Competency Assessment'}, auditProg:{title:'Internal Audit Programme'}, auditPlan:{title:'Internal Audit Plan'}, induction:{title:'Employee Induction Checklist'}, compMatrix:{title:'Departmental Competency Matrix'}, aspects:{title:'Aspect Identification Register'}, waste:{title:'Waste Disposal Log'}, critEquip:{title:'HSE-Critical Equipment Register'}, hra:{title:'Health Risk Assessment Register'}, drill:{title:'Emergency Drill Report'}, drillPlan:{title:'Emergency Drill Plan'}, mrPack:{title:'Management Review Pack'}, trs:{title:'Training Attendance Record'}, mom:{title:'Minutes of Meeting (MOM)'}, ptw:{title:'Permit to Work (PTW)'}, warnLetter:{title:'HSE Warning Letter'}, ck_veh:{title:'Vehicle Inspection Checklist'}, ck_cut14:{title:'14-inch Cutting Machine Inspection Checklist'}, ck_blower:{title:'Air Blower Inspection Checklist'}, ck_boom:{title:'Boom Lift Inspection Checklist'}, ck_drill:{title:'Drilling Machine Inspection Checklist'}, ck_vib:{title:'Concrete Vibrator Inspection Checklist'}, ck_fire:{title:'Fire Extinguisher Inspection Checklist'}, ck_whm:{title:'Well Head Maintenance Checklist'}, ck_harness:{title:'Full Body Harness Inspection Checklist'}, ck_grind:{title:'Grinding Machine Inspection Checklist'}, ck_ply:{title:'Plywood Cutting Machine Inspection Checklist'}, ck_scissor:{title:'Scissor Lift Inspection Checklist'},
 };
 PDF_DOCS.schedule={title:'Monthly HSE Schedule'};   // Batch 119
@@ -3186,7 +3201,7 @@ function startSettingsData(){
 /* Batch 31: an old copy of the tracker left open (another tab / phone) must not overwrite newer settings.
    1) Every few minutes the page checks whether a newer version is on GitHub → banner "Refresh".
    2) Settings forms remember the version they were opened on; if someone saved in between, the save is refused. */
-const APP_BUILD='b159';
+const APP_BUILD='b160';
 let appOutdated=false;
 // Batch 36: light version check — a tiny HEAD request (file fingerprint); the full page is downloaded only when it changed
 let _verTag=null, _verLast=0;
@@ -7426,7 +7441,7 @@ function extraKpiActuals(year, m, upto){
 
 /* =============================== ACTION TRACKER =============================== */
 let actFilters={src:'all', status:'open', owner:'all', q:''};
-const ACT_SOURCES=[{key:'incident',label:'Incidents'},{key:'audit',label:'Audit findings'},{key:'project',label:'Project actions'},{key:'complaint',label:'Client complaints'},{key:'meeting',label:'Meetings'},{key:'legal',label:'Legal gaps'},{key:'alert',label:'Safety alerts'},{key:'objective',label:'Objectives'},{key:'obs',label:'Observations'},{key:'insp',label:'Inspections'},{key:'hira',label:'Risk register'},{key:'moc',label:'Change (MOC)'},{key:'heat',label:'Heat stress'},{key:'vehicle',label:'Vehicle inspections'},{key:'sitevisit',label:'Site visits'}];
+const ACT_SOURCES=[{key:'incident',label:'Incidents'},{key:'audit',label:'Audit findings'},{key:'project',label:'Project actions'},{key:'complaint',label:'Client complaints'},{key:'meeting',label:'Meetings'},{key:'legal',label:'Legal gaps'},{key:'alert',label:'Safety alerts'},{key:'objective',label:'Objectives'},{key:'obs',label:'Observations'},{key:'insp',label:'Inspections'},{key:'hira',label:'Risk register'},{key:'moc',label:'Change (MOC)'},{key:'heat',label:'Heat stress'},{key:'vehicle',label:'Vehicle inspections'},{key:'sitevisit',label:'Site visits'},{key:'isorisk',label:'Risks & opportunities'},{key:'cfb',label:'Customer feedback'},{key:'ncr',label:'NCRs'}];
 function collectAllActions(){
   const out=[];
   for(const i of activeIncidents()) for(const a of (i.capa||[])) out.push({src:'incident', projectId:i.projectId||'', ref:i.incNo||'Incident', where:i.projectId?projectName(i.projectId):(i.location||''), text:a.action, owner:a.owner, targetDate:a.targetDate, status:a.status||'Open', closedDate:a.closedDate, open:()=>{ document.querySelector('.sidenav-btn[data-section="incidents"]').click(); openIncDrawer(i.id,'actions'); }});
@@ -7438,7 +7453,7 @@ function collectAllActions(){
   for(const v of activeVehicles()) for(const x of (v.inspections||[])) if(x.result==='A' || x.result==='B'){ const cl=viClose(v,x), d=viDefects(x);
     out.push({src:'vehicle', projectId:x.projectId||v.projectId||'', ref:v.vehicleNumber||'Vehicle', where:`Inspection ${x.date} · Class ${x.result}${x.result==='A'?' — do not use':''}`, text:d.map(z=>z.text+(z.note?' ('+z.note+')':'')).join('; ')||'Rectify defects', owner:x.actionOwner, targetDate:x.targetDate, status:cl.closed?'Closed':'Open', closedDate:cl.closed?cl.date:'', tag:'Class '+x.result,
       open:()=>{ document.querySelector('.sidenav-btn[data-section="vehicles"]').click(); openVehicleDrawer(v.id); activeVehicleTab='inspections'; renderVehicleDrawer(); }}); }
-  const regSrc={sv:'sitevisit', meetings:'meeting', legal:'legal', alerts:'alert', objectives:'objective', obs:'obs', insp:'insp', hira:'hira', moc:'moc', heat:'heat', aspects:'aspect', hra:'hra', drills:'drill'};
+  const regSrc={sv:'sitevisit', meetings:'meeting', legal:'legal', alerts:'alert', objectives:'objective', obs:'obs', insp:'insp', hira:'hira', moc:'moc', heat:'heat', aspects:'aspect', hra:'hra', drills:'drill', isorisk:'isorisk', cfb:'cfb', ncr:'ncr'};   // Batch 160: + ISO registers
   if(REG.obs) for(const r of regActive('obs')) if(r.obsType!=='Positive' && (r.owner||r.targetDate)) out.push({src:'obs', projectId:r.projectId||'', ref:r.obsNo||'Observation', where:[r.category, r.projectId?projectName(r.projectId):r.location].filter(Boolean).join(' · '), text:r.description, owner:r.owner, targetDate:r.targetDate, status:r.status||'Open', closedDate:r.closedDate, tag:r.obsType, open:()=>openRegDrawer('obs', r.id)});
   for(const [k,src] of Object.entries(regSrc)){ const cfg=REG[k]; if(!cfg) continue;
     for(const r of regActive(k)) for(const [sk,sc] of Object.entries(cfg.subs||{})) if(sc.isAction) for(const x of (r[sk]||[])) out.push({src, projectId:r.projectId||'', ref:r[cfg.noField]||cfg.singular, where:cfg.titleOf(r), text:x.action, owner:x.owner, targetDate:x.targetDate, status:x.status||'Open', closedDate:x.closedDate, open:()=>openRegDrawer(k, r.id, 'sub:'+sk)}); }
@@ -8443,6 +8458,8 @@ function mrPackData(r){
   S.push({h:'2. Changes in external & internal issues', rows:mrSafe(()=>{ const out=[]; const moc=REG.moc?regActive('moc').filter(x=>mrIn(x.requestDate||x.createdAt, f, t)):[];
     out.push(['Changes (MOC) requested', moc.length?`${moc.length} — ${moc.slice(0,6).map(x=>`${x.mocNo||''} ${x.title||''} (${x.status||'Requested'})`).join('; ')}${moc.length>6?'…':''}`:'None']);
     const newP=activeSites().filter(s=>mrIn(s.createdAt||s.startDate, f, t)); out.push(['New projects / sites', newP.length?newP.map(s=>s.siteName).join(', '):'None']);
+    if(REG.isoctx){ const X=regActive('isoctx').filter(x=>(x.status||'Current')!=='Archived'), ch=X.filter(x=>mrIn(x.reviewedOn||x.createdAt, f, t)); out.push(['Context — issues & interested parties (4.1 / 4.2)', `${X.filter(x=>x.ctxType!=='Interested party').length} issues · ${X.filter(x=>x.ctxType==='Interested party').length} interested parties · ${ch.length} reviewed / added in the period${X.filter(x=>isoDue(x.nextReview)).length?` · ${X.filter(x=>isoDue(x.nextReview)).length} review overdue`:''}`]); }   // Batch 160
+    if(REG.certs){ const Cc=regActive('certs').filter(c=>certStatus(c)!=='Withdrawn'), iso=Cc.filter(certIsIso).sort((a,b)=>String(b.expiry||'').localeCompare(String(a.expiry||'')))[0]; out.push(['Certificates & licences', `${iso?`ISO certificate ${iso.certNumber||''} expires ${isoToDmy(iso.expiry)||'—'} (${certStatus(iso)})`:'ISO certificate not recorded'} · ${Cc.filter(c=>certStatus(c)==='Expired').length} expired · ${Cc.filter(c=>certStatus(c)==='Expiring').length} expiring`]); }
     if(REG.legal){ const L=regActive('legal'), c=k=>L.filter(x=>(x.status||'Not evaluated')===k).length; out.push(['Legal & other requirements', `${L.length} in the register · ${c('Compliant')} compliant · ${c('Partially compliant')} partially · ${c('Non-compliant')} non-compliant · ${c('Not evaluated')} not evaluated`]); }
     return out; }, [])});
   // 3 performance
@@ -8471,6 +8488,10 @@ function mrPackData(r){
     if(REG.hira){ const H=regActive('hira').filter(x=>(x.status||'Current')!=='Obsolete'); out.push(['Hazard & risk register (HIRA)', `${H.length} hazards · ${H.filter(x=>hi(x.resSeverity||x.severity, x.resLikelihood||x.likelihood)).length} still high / extreme after controls · ${H.filter(x=>x.reviewDate&&daysUntil(x.reviewDate)<0).length} reviews overdue`]); }
     if(REG.hra){ const H=regActive('hra').filter(x=>(x.status||'Current')!=='Obsolete'); out.push(['Health risks (HRA)', `${H.length} health risks · ${H.filter(x=>hi(x.resSeverity||x.severity, x.resLikelihood||x.likelihood)).length} high residual`]); }
     if(REG.aspects){ const A=regActive('aspects').filter(x=>(x.status||'Current')!=='Obsolete'); out.push(['Environmental aspects', `${A.length} aspects · ${A.filter(x=>aspSig(x).sig).length} significant`]); }
+    if(REG.isorisk){ const R=regActive('isorisk'), op=R.filter(x=>!/^Closed/.test(x.status||'')); out.push(['Business risks & opportunities (6.1)', `${R.filter(x=>(x.kind||'Risk')==='Risk').length} risks · ${R.filter(x=>x.kind==='Opportunity').length} opportunities · ${op.length} open · ${R.filter(x=>/^Closed — effective/.test(x.status||'')).length} closed effective · ${R.filter(x=>/not effective/.test(x.status||'')).length} not effective`]); }   // Batch 160
+    if(REG.cfb){ const F=regActive('cfb').filter(x=>mrIn(x.date, f, t)), sv=F.map(cfScore).filter(n=>n!==null); out.push(['Customer satisfaction & feedback (9001 9.1.2)', `${sv.length?Math.round(sv.reduce((a,b)=>a+b,0)/sv.length)+'% average satisfaction ('+sv.length+' surveys)':'no survey in the period'} · ${F.filter(x=>x.fbType==='Compliment').length} compliments · ${F.filter(x=>x.fbType==='Complaint').length} complaints`]); }
+    if(REG.supp){ const S2=regActive('supp').filter(x=>!['Removed','Not approved'].includes(x.status)), sc=S2.map(x=>Number(x.lastEvalScore)).filter(n=>n>0); out.push(['External providers — suppliers (9001 8.4)', `${S2.length} approved · average score ${sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%':'—'} · ${S2.filter(x=>!x.nextEvaluation||isoDue(x.nextEvaluation)).length} evaluation due · ${S2.filter(x=>x.status==='Approved — on watch').length} on watch`]); }
+    if(REG.ncr){ const N=regActive('ncr').filter(x=>mrIn(x.date, f, t)); out.push(['Nonconformities — NCR (9001 8.7 / 10.2)', `${N.length} raised · ${N.filter(x=>x.severity==='Major').length} major · ${regActive('ncr').filter(x=>(x.status||'Open')!=='Closed — verified').length} open now`]); }
     return out; }, [])});
   // 8 competence
   S.push({h:'8. Competence & awareness', rows:mrSafe(()=>{ const out=[]; if(typeof cmxPairs==='function'){ const st=cmxStats(cmxPairs(activeWorkers())); out.push(['Competency matrix', `${st.pctC===null?'—':st.pctC+'%'} of HSE-critical jobs at the required level (${st.okC}/${st.crit}) · ${st.gaps} gaps open (${st.overdue} overdue)`]); }
@@ -9503,6 +9524,448 @@ regDefine({
       {label:'Temporary changes expired', num:list.filter(r=>r.permanence==='Temporary'&&r.tempEnd&&daysUntil(r.tempEnd)<0&&!['Closed','Rejected'].includes(r.status)).length, sub:'must be removed or made permanent', icon:'clock'},
       {label:'Post-change review due', num:list.filter(r=>r.status==='Implemented'&&!r.reviewDate).length, sub:'implemented, not yet reviewed', icon:'clipcheck'}]; },
 });
+
+/* =============================== Batch 160: ISO registers — context & interested parties (4.1 / 4.2), risks & opportunities (6.1),
+   certificates & licences (ISO IMS certificate no. + expiry + surveillance audits, CR, MoL…), suppliers (9001 8.4), customer feedback (9001 9.1.2),
+   nonconformities / NCR (9001 8.7 / 10.2). Each one is an ordinary register (own collection, numbers, PDF-free), and they feed the ISO Readiness page
+   and the Management Review pack. =============================== */
+const ISO_STDS=['ISO 9001','ISO 14001','ISO 45001'];
+const isoDue=d=>!!d && daysUntil(d)<0;
+const isoSoon=(d,n)=>!!d && daysUntil(d)>=0 && daysUntil(d)<=(n||30);
+function isoDateCell(d, n){ if(!d) return '<span class="wsub">—</span>'; const x=daysUntil(d); return `<span class="mono ${x<0?'text-danger':x<=(n||30)?'text-warn':''}">${esc(isoToDmy(d))}</span>`; }
+/* ---- 1. Context & interested parties ---- */
+const CTX_TYPES=['Internal issue','External issue','Interested party'];
+const CTX_SWOT=['Strength','Weakness','Opportunity','Threat'];
+const CTX_STARTER=[
+  ['Internal issue','Strength','High','Experienced scaffolding and civil crews with PDO / OPAL certified people','Keep the competence matrix and training records current; use them in tenders.'],
+  ['Internal issue','Weakness','Medium','Records not always complete (inductions, man-hours, PPE signatures)','HSE tracker reminders, monthly records check (ISO Readiness page).'],
+  ['Internal issue','Weakness','Medium','Dependence on a few key people (HSE, supervisors)','Back-up persons, training of supervisors, documented procedures.'],
+  ['External issue','Opportunity','High','Oil & gas projects with PDO, OQ, OXY and other operators','Keep vendor registrations and pre-qualification documents valid; ISO IMS certification.'],
+  ['External issue','Threat','High','Oil price and client budget cuts — fewer projects','Spread work across divisions (scaffolding, civil, logistics & rental) and clients.'],
+  ['External issue','Threat','High','Strict client HSE requirements and audits (PDO SP / CoPs)','Legal & other requirements register, audits, competence and inspections in the tracker.'],
+  ['External issue','Threat','Medium','Extreme summer heat (heat stress)','Heat stress programme, midday work ban, water and rest breaks.'],
+  ['External issue','Threat','Medium','Omanisation targets and availability of skilled labour','HR plan, training of nationals, competence assessments.'],
+  ['External issue','Threat','Medium','Road safety — long driving distances to remote sites','IVMS / DFMS, defensive driving, driver induction, vehicle inspections.'],
+  ['External issue','Opportunity','Medium','Digital HSE management (tracker, QR links for crews)','Continue the HSE tracker; share KPIs with clients.'],
+  ['Interested party','','High','Clients — PDO, OQ, OXY and other operators','Safe work, quality on time, compliance with client standards, valid permits and competence, KPI reports.'],
+  ['Interested party','','High','Employees and their families','Safe workplace, fair pay on time, training, welfare and accommodation, right to stop work.'],
+  ['Interested party','','High','Ministry of Labour (MoL)','Compliance with the Labour Law and OSH regulations, work permits, accident reporting.'],
+  ['Interested party','','Medium','Environment Authority (EA)','Environmental permits, waste disposal through approved routes, spill prevention.'],
+  ['Interested party','','Medium','Royal Oman Police (ROP)','Valid vehicle registrations (Mulkiya), licences, traffic law compliance.'],
+  ['Interested party','','Medium','Subcontractors','Clear HSE requirements, fair contracts, timely payment, joint inspections.'],
+  ['Interested party','','Medium','Suppliers & rental companies','Clear specifications, timely payment; supply of certified equipment and PPE.'],
+  ['Interested party','','Medium','Owners / management','Profit, growth, reputation, no serious incidents, ISO certification.'],
+  ['Interested party','','Low','Local community near sites','No nuisance (dust, noise, traffic), local hiring where possible.'],
+  ['Interested party','','Medium','Certification body / insurers','Effective IMS, closed audit findings; low claims.'],
+];
+function ctxBadge(r){ const t=r.ctxType||''; return `<span class="badge ${t==='Interested party'?'ok':t==='Internal issue'?'muted':'warn'}">${esc(t||'—')}</span>${r.swot?` <span class="badge muted">${esc(r.swot)}</span>`:''}${isoDue(r.nextReview)&&(r.status||'Current')!=='Archived'?' <span class="badge danger">Review due</span>':''}`; }
+regDefine({
+  key:'isoctx', collection:'isoContext', singular:'Context entry', title:'Context & Interested Parties', tagline:'Issues · Interested parties · Needs & expectations (ISO 4.1 / 4.2)',
+  addLabel:'+ Add issue / party', noField:'ctxNo', noPrefix:'CTX', noYear:false, dateField:'reviewedOn', statuses:['Current','Archived'], statusOf:r=>r.status||'Current',
+  headerButtons:'<button class="btn btn-sm reg-edit-only" type="button" id="ctxStarterBtn" title="Adds the usual internal / external issues and interested parties for Burhan — change them to yours">Load starter list</button>',
+  searchPlaceholder:'Search issue, party, needs…', emptyEditor:'Nothing recorded yet — press “Load starter list” for the usual issues and interested parties of Burhan, then change them to yours. Review them once a year (Management Review).',
+  titleOf:r=>r.title||'—', subOf:r=>[r.ctxType, r.swot, r.impact?r.impact+' impact':''].filter(Boolean).join(' · '), badgesOf:r=>ctxBadge(r),
+  searchText:r=>[r.ctxNo,r.title,r.needs,r.response,r.owner,r.ctxType,r.swot].join(' '), sort:(a,b)=>CTX_TYPES.indexOf(a.ctxType)-CTX_TYPES.indexOf(b.ctxType) || String(a.ctxNo||'').localeCompare(String(b.ctxNo||'')),
+  addFields:['ctxType','title','swot','impact','owner'], addDefaults:{status:'Current', ctxType:'External issue', impact:'Medium', standards:ISO_STDS.slice()},
+  segs:[{key:'int', label:'Internal issues', match:r=>r.ctxType==='Internal issue'},{key:'ext', label:'External issues', match:r=>r.ctxType==='External issue'},{key:'ip', label:'Interested parties', match:r=>r.ctxType==='Interested party'},{key:'rev', label:'Review due', match:r=>isoDue(r.nextReview)}], segAllLabel:'Everything',
+  tabs:[{key:'main', label:'Details', groups:[{fields:[
+      {key:'ctxNo', label:'Ref no.', required:true},
+      {key:'status', label:'Status', type:'select', options:['Current','Archived']},
+      {key:'ctxType', label:'Type', type:'select', options:CTX_TYPES, required:true},
+      {key:'swot', label:'SWOT (for issues)', type:'select', options:CTX_SWOT},
+      {key:'title', label:'Issue / interested party', required:true, wide:true},
+      {key:'impact', label:'Importance', type:'select', options:['High','Medium','Low']},
+      {key:'standards', label:'Relevant to', type:'checks', options:ISO_STDS},
+      {key:'needs', label:'Needs & expectations (party) / details (issue)', type:'textarea', wide:true},
+      {key:'obligation', label:'Compliance obligation? (ISO 14001 / 45001)', type:'select', options:['No','Yes — recorded in the Legal Register']},
+      {key:'response', label:'How we address it (process, control, register)', type:'textarea', wide:true},
+      {key:'owner', label:'Owner'},
+      {key:'reviewedOn', label:'Last reviewed', type:'date'},
+      {key:'nextReview', label:'Next review', type:'date'},
+    ]}]}],
+  columns:[
+    {label:'Ref', cls:'mono', html:r=>`<strong>${esc(r.ctxNo||'—')}</strong>`},
+    {label:'Issue / interested party', html:r=>`<div class="wname">${esc(r.title||'—')}</div><div class="wsub">${esc(String(r.needs||'').slice(0,110))}</div>`},
+    {label:'Type', html:r=>ctxBadge(r)},
+    {label:'Importance', html:r=>esc(r.impact||'—')},
+    {label:'How we address it', html:r=>`<span class="wsub" style="margin:0;">${esc(String(r.response||'—').slice(0,120))}</span>`},
+    {label:'Next review', html:r=>isoDateCell(r.nextReview)},
+  ],
+  tiles:list=>{ const cur=list.filter(r=>(r.status||'Current')!=='Archived');
+    return [{label:'Internal / external issues', num:cur.filter(r=>r.ctxType!=='Interested party').length, sub:`${cur.filter(r=>r.ctxType==='Internal issue').length} internal · ${cur.filter(r=>r.ctxType==='External issue').length} external`, icon:'target'},
+      {label:'Interested parties', num:cur.filter(r=>r.ctxType==='Interested party').length, sub:'with their needs & expectations', icon:'users'},
+      {label:'Review due', num:cur.filter(r=>isoDue(r.nextReview)).length, cls:cur.some(r=>isoDue(r.nextReview))?'danger':'ok', sub:'review at least once a year', icon:'clock'},
+      {label:'Compliance obligations', num:cur.filter(r=>/^Yes/.test(r.obligation||'')).length, sub:'also in the Legal Register', icon:'books'}]; },
+});
+async function ctxStarterLoad(btn){ if(!canEdit()) return; const have=new Set(regActive('isoctx').map(r=>String(r.title||'').trim().toLowerCase()));
+  const todo=CTX_STARTER.filter(x=>!have.has(x[3].toLowerCase())); if(!todo.length){ toast('The starter list is already in the register'); return; }
+  if(btn.dataset.armed!=='1'){ btn.dataset.armed='1'; btn.textContent=`Add ${todo.length} entries?`; setTimeout(()=>{ btn.dataset.armed='0'; btn.textContent='Load starter list'; },4000); return; }
+  btn.disabled=true; const t=localToday(), next=addMonths(t, 12), u=(auth.currentUser||{}).email||''; let n=regActive('isoctx').length+regState.isoctx.list.filter(r=>r.deleted).length, ok=0;
+  try{ for(const [ty,sw,imp,title,resp] of todo){ n++; await db.collection('isoContext').add(stamp({ctxNo:'CTX-'+String(n).padStart(3,'0'), ctxType:ty, swot:sw, impact:imp, title, [ty==='Interested party'?'needs':'response']:resp, ...(ty==='Interested party'?{response:'See the Legal Register, Objectives, Risk Register and client requirements in the tracker.'}:{}), standards:ISO_STDS.slice(), status:'Current', reviewedOn:t, nextReview:next, owner:'HSE / Management', deleted:false, createdAt:new Date().toISOString(), createdBy:u})); ok++; } }
+  catch(e){ console.error(e); toast(e&&e.code==='permission-denied'?RULES_UPDATE_MSG:'Could not add — '+((e&&e.code)||'error')); }
+  btn.disabled=false; btn.dataset.armed='0'; btn.textContent='Load starter list'; if(ok) toast(`${ok} entries added — change them to fit Burhan`); }
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('#ctxStarterBtn'); if(b) ctxStarterLoad(b); });
+/* ---- 2. Risks & opportunities (business level) ---- */
+const RO_PROCESSES=['Management & strategy','Scaffolding operations','Civil operations','Logistics & rental','HSE','Quality','People & competence','Procurement & suppliers','Finance & contracts','Documents & IT','Other'];
+const RO_STATUSES=['Open','Action in progress','Closed — effective','Closed — not effective'];
+function roBadge(r){ const k=r.kind||'Risk', s=r.status||'Open'; return `<span class="badge ${k==='Opportunity'?'ok':'warn'}">${esc(k)}</span> <span class="badge ${/^Closed — effective/.test(s)?'ok':/not effective/.test(s)?'danger':'muted'}">${esc(s)}</span>`; }
+regDefine({
+  key:'isorisk', collection:'isoRisks', singular:'Risk / opportunity', title:'Risks & Opportunities', tagline:'Business risks · Opportunities · Actions · Effectiveness (ISO 6.1)',
+  addLabel:'+ Add risk / opportunity', noField:'roNo', noPrefix:'RO', noYear:true, dateField:'raisedOn', yearFilter:false, statuses:RO_STATUSES, statusOf:r=>r.status||'Open',
+  searchPlaceholder:'Search risk, opportunity, owner…', emptyEditor:'Nothing recorded yet — add the main business risks (e.g. loss of a client, key person leaving, late payments) and opportunities (new client, new service, digital tools), with an action for each. Hazards to people stay in the Risk Register (HIRA).',
+  titleOf:r=>r.title||'—', subOf:r=>[r.kind, r.process, r.owner?'owner '+r.owner:''].filter(Boolean).join(' · '), badgesOf:r=>roBadge(r),
+  searchText:r=>[r.roNo,r.title,r.kind,r.process,r.owner,r.plan,r.source].join(' '),
+  addFields:['kind','title','process','owner','targetDate'], addDefaults:{status:'Open', kind:'Risk', raisedOn:localToday(), standards:ISO_STDS.slice()},
+  segs:[{key:'risk', label:'Risks', match:r=>(r.kind||'Risk')==='Risk'},{key:'opp', label:'Opportunities', match:r=>r.kind==='Opportunity'},{key:'hi', label:'High risks', match:r=>(r.kind||'Risk')==='Risk' && (rScore(r.severity,r.likelihood)||0)>=10},{key:'od', label:'Overdue', match:r=>!/^Closed/.test(r.status||'') && isoDue(r.targetDate)}], segAllLabel:'All',
+  tabs:[{key:'main', label:'Details', groups:[{fields:[
+      {key:'roNo', label:'Ref no.', required:true},
+      {key:'status', label:'Status', type:'select', options:RO_STATUSES},
+      {key:'kind', label:'Risk or opportunity', type:'select', options:['Risk','Opportunity'], required:true},
+      {key:'process', label:'Process / area', type:'select', options:RO_PROCESSES},
+      {key:'title', label:'Description', required:true, wide:true},
+      {key:'source', label:'From (context issue / interested party / audit / MR)', wide:true},
+      {key:'standards', label:'Relevant to', type:'checks', options:ISO_STDS},
+      {key:'raisedOn', label:'Raised on', type:'date'},
+    ]},{title:'Assessment', fields:[
+      {key:'severity', label:'Risk — consequence', type:'select', options:SEV_OPTS},
+      {key:'likelihood', label:'Risk — likelihood', type:'select', options:LIK_OPTS},
+      {key:'benefit', label:'Opportunity — benefit', type:'select', options:['High','Medium','Low']},
+      {key:'plan', label:'Action plan (treat the risk / take the opportunity)', type:'textarea', wide:true},
+      {key:'owner', label:'Owner'},
+      {key:'targetDate', label:'Target date', type:'date'},
+    ]},{title:'Effectiveness (ISO 6.1.4 / 10.3)', fields:[
+      {key:'reviewDate', label:'Reviewed on', type:'date'},
+      {key:'reviewBy', label:'Reviewed by'},
+      {key:'effectiveness', label:'Was the action effective? What changed?', type:'textarea', wide:true},
+    ]}]},
+    {key:'sub:actions', label:'Actions', sub:'actions'}],
+  subs:{actions:actionSub('Actions')},
+  columns:[
+    {label:'Ref', cls:'mono', html:r=>`<strong>${esc(r.roNo||'—')}</strong><div class="wsub">${esc(isoToDmy(r.raisedOn)||'')}</div>`},
+    {label:'Risk / opportunity', html:r=>`<div class="wname">${esc(r.title||'—')}</div><div class="wsub">${esc(r.process||'')}${r.owner?' · '+esc(r.owner):''}</div>`},
+    {label:'Level', html:r=>(r.kind||'Risk')==='Risk'?rBadge(r.severity,r.likelihood):r.benefit?`<span class="badge ok">${esc(r.benefit)} benefit</span>`:'<span class="wsub">—</span>'},
+    {label:'Target', html:r=>/^Closed/.test(r.status||'')?'<span class="wsub">—</span>':isoDateCell(r.targetDate, 14)},
+    {label:'Status', html:r=>roBadge(r)},
+  ],
+  tiles:list=>{ const open=list.filter(r=>!/^Closed/.test(r.status||'Open'));
+    return [{label:'Open risks', num:open.filter(r=>(r.kind||'Risk')==='Risk').length, sub:`${open.filter(r=>(r.kind||'Risk')==='Risk' && (rScore(r.severity,r.likelihood)||0)>=10).length} high / extreme`, icon:'alert'},
+      {label:'Open opportunities', num:open.filter(r=>r.kind==='Opportunity').length, sub:`${list.filter(r=>r.kind==='Opportunity' && /^Closed — effective/.test(r.status||'')).length} taken (effective)`, icon:'trend'},
+      {label:'Overdue', num:open.filter(r=>isoDue(r.targetDate)).length, cls:open.some(r=>isoDue(r.targetDate))?'danger':'ok', sub:'past the target date', icon:'clock'},
+      {label:'Effectiveness checked', num:list.filter(r=>/^Closed/.test(r.status||'')).length, sub:`${list.filter(r=>/not effective/.test(r.status||'')).length} not effective`, icon:'checkcircle'}]; },
+});
+/* ---- 3. Certificates & licences (ISO IMS certificate, CR, MoL, municipality, vendor registrations, insurance) ---- */
+const CERT_TYPES=['ISO certificate — IMS (integrated)','ISO certificate — single standard','Commercial registration (CR)','Chamber of Commerce (OCCI)','Ministry of Labour licence','Municipality licence','Client vendor registration','Insurance','Other licence / permit'];
+const certIsIso=r=>/^ISO/.test(r.certType||'');
+function certStatus(r){ if(r.status==='Withdrawn / replaced') return 'Withdrawn'; if(!r.expiry) return 'No expiry'; const d=daysUntil(r.expiry); if(d<0) return 'Expired'; return d<=(Number(r.remindDays)||60) ? 'Expiring' : 'Valid'; }
+function certBadge(r){ const s=certStatus(r); return `<span class="badge ${s==='Valid'?'ok':s==='Expiring'?'warn':s==='Expired'?'danger':'muted'}">${esc(s)}${r.expiry&&s!=='Withdrawn'?' · '+esc(isoToDmy(r.expiry)):''}</span>`; }
+function certNextAudit(r){ const t=localToday(); return [['surv1','1st surveillance audit'],['surv2','2nd surveillance audit'],['recertAudit','Recertification audit']].map(([k,l])=>({k, l, d:r[k]||''})).filter(x=>x.d && x.d>=t).sort((a,b)=>a.d.localeCompare(b.d))[0]||null; }
+regDefine({
+  key:'certs', collection:'companyCerts', singular:'Certificate / licence', title:'Certificates & Licences', tagline:'ISO IMS certificate · CR · MoL · Municipality · Vendor registrations · Insurance',
+  addLabel:'+ Add certificate / licence', noField:'certRef', noPrefix:'CERT', noYear:false, dateField:'issueDate', statuses:['Valid','Expiring','Expired','No expiry','Withdrawn'], statusOf:r=>certStatus(r),
+  searchPlaceholder:'Search certificate no., body, type…', emptyEditor:'Nothing recorded yet — add the ISO IMS certificate first (certificate no., certification body, standards, expiry and surveillance audit dates), then CR, Ministry of Labour, municipality, client vendor registrations and insurance.',
+  titleOf:r=>r.title||r.certType||'Certificate', subOf:r=>[r.certType, r.certNumber?'No. '+r.certNumber:'', r.issuedBy].filter(Boolean).join(' · '), badgesOf:r=>certBadge(r),
+  searchText:r=>[r.certRef,r.title,r.certType,r.certNumber,r.issuedBy,r.accreditation,r.scope,(r.standards||[]).join(' ')].join(' '),
+  sort:(a,b)=>(certIsIso(b)-certIsIso(a)) || String(a.expiry||'9999').localeCompare(String(b.expiry||'9999')),
+  addFields:['certType','title','certNumber','issuedBy','issueDate','expiry'], addDefaults:{certType:'ISO certificate — IMS (integrated)', standards:ISO_STDS.slice(), remindDays:60, status:'Current'},
+  segs:[{key:'iso', label:'ISO certificates', match:r=>certIsIso(r)},{key:'lic', label:'Licences & registrations', match:r=>!certIsIso(r)},{key:'exp', label:'Expiring / expired', match:r=>['Expiring','Expired'].includes(certStatus(r))}], segAllLabel:'All',
+  tabs:[{key:'main', label:'Certificate', groups:[{fields:[
+      {key:'certRef', label:'Ref no.', required:true},
+      {key:'certType', label:'Type', type:'select', options:CERT_TYPES, required:true},
+      {key:'title', label:'Name', placeholder:'e.g. Integrated Management System — ISO 9001, ISO 14001, ISO 45001', required:true, wide:true},
+      {key:'certNumber', label:'Certificate / licence no.', required:true},
+      {key:'issuedBy', label:'Issued by (certification body / authority)', placeholder:'e.g. TÜV, Bureau Veritas, SGS — or ROP, MoL'},
+      {key:'accreditation', label:'Accreditation (ISO certificates)', placeholder:'e.g. UKAS, IAS, EGAC'},
+      {key:'standards', label:'Standards covered (ISO certificates)', type:'checks', options:['ISO 9001:2015','ISO 14001:2015','ISO 45001:2018']},
+      {key:'scope', label:'Scope of certification / activity', type:'textarea', wide:true},
+      {key:'sites', label:'Sites / locations covered', wide:true},
+    ]},{title:'Dates', fields:[
+      {key:'initialDate', label:'First certified on', type:'date'},
+      {key:'issueDate', label:'Issue date (this certificate)', type:'date'},
+      {key:'expiry', label:'Expiry date', type:'date'},
+      {key:'surv1', label:'1st surveillance audit due', type:'date'},
+      {key:'surv2', label:'2nd surveillance audit due', type:'date'},
+      {key:'recertAudit', label:'Recertification audit due', type:'date'},
+      {key:'lastAudit', label:'Last external audit done on', type:'date'},
+      {key:'remindDays', label:'Remind before expiry (days)', type:'number', min:7, max:365},
+      {key:'status', label:'Status', type:'select', options:['Current','Withdrawn / replaced']},
+      {key:'owner', label:'Responsible'},
+      {key:'notes', label:'Notes', type:'textarea', wide:true},
+    ]}]}],
+  files:[{key:'certFile', label:'Certificate (PDF / photo)'}],
+  columns:[
+    {label:'Ref', cls:'mono', html:r=>`<strong>${esc(r.certRef||'—')}</strong>`},
+    {label:'Certificate / licence', html:r=>`<div class="wname">${esc(r.title||r.certType||'—')}</div><div class="wsub">${esc(r.certType||'')}${(r.standards||[]).length&&certIsIso(r)?' · '+esc(r.standards.join(', ')):''}</div>`},
+    {label:'No.', cls:'mono', html:r=>esc(r.certNumber||'—')},
+    {label:'Issued by', html:r=>`${esc(r.issuedBy||'—')}${r.accreditation?`<div class="wsub">${esc(r.accreditation)}</div>`:''}`},
+    {label:'Next audit', html:r=>{ const a=certIsIso(r)?certNextAudit(r):null; return a?`${isoDateCell(a.d, 45)}<div class="wsub">${esc(a.l)}</div>`:'<span class="wsub">—</span>'; }},
+    {label:'Expiry', html:r=>certBadge(r)},
+  ],
+  tiles:list=>{ const cur=list.filter(r=>certStatus(r)!=='Withdrawn'), iso=cur.filter(certIsIso).sort((a,b)=>String(b.expiry||'').localeCompare(String(a.expiry||'')))[0], na=cur.filter(certIsIso).map(certNextAudit).filter(Boolean).sort((a,b)=>a.d.localeCompare(b.d))[0];
+    return [{label:'ISO certificate', num:iso?certStatus(iso):'—', cls:iso?(certStatus(iso)==='Valid'?'ok':certStatus(iso)==='Expiring'?'warn':'danger'):'danger', sub:iso?`No. ${iso.certNumber||'—'} · expires ${isoToDmy(iso.expiry)||'—'}`:'not recorded yet', icon:'badge'},
+      {label:'Next external audit', num:na?isoToDmy(na.d):'—', sub:na?na.l:'add the surveillance dates', icon:'clipcheck'},
+      {label:'Expiring soon', num:cur.filter(r=>certStatus(r)==='Expiring').length, cls:cur.some(r=>certStatus(r)==='Expiring')?'warn':'ok', sub:'within the reminder period', icon:'hourglass'},
+      {label:'Expired', num:cur.filter(r=>certStatus(r)==='Expired').length, cls:cur.some(r=>certStatus(r)==='Expired')?'danger':'ok', sub:`${cur.length} certificates & licences in total`, icon:'stop'}]; },
+});
+/* ---- 4. Suppliers / external providers (ISO 9001 8.4) ---- */
+const SUP_CATS=['PPE & safety items','Equipment rental','Scaffolding materials','Construction materials','Tools & spare parts','Vehicles & maintenance','Calibration / inspection (TPI)','Training provider','Medical / clinic','Waste contractor','Services — other','Other'];
+const SUP_STATUSES=['Approved','Approved — on watch','Pending approval','Not approved','Removed'];
+function supScore(x){ const ks=['quality','delivery','price','hse','docs'].map(k=>Number(x[k])).filter(n=>n>=1&&n<=5); return ks.length?Math.round(ks.reduce((a,b)=>a+b,0)/(ks.length*5)*100):null; }
+function supBadge(r){ const s=r.status||'Pending approval'; return `<span class="badge ${s==='Approved'?'ok':/watch|Pending/.test(s)?'warn':'danger'}">${esc(s)}</span>${r.critical==='Yes'?' <span class="badge muted">Critical</span>':''}`; }
+regDefine({
+  key:'supp', collection:'suppliers', singular:'Supplier', title:'Suppliers (Approved Supplier List)', tagline:'Approve · Evaluate yearly · Improve (ISO 9001 8.4)',
+  addLabel:'+ Add supplier', noField:'supNo', noPrefix:'SUP', noYear:false, dateField:'approvedOn', statuses:SUP_STATUSES, statusOf:r=>r.status||'Pending approval',
+  searchPlaceholder:'Search supplier, product, contact…', emptyEditor:'No suppliers yet — add the companies you buy from or rent from (PPE, equipment rental, materials, TPI / calibration, training). Evaluate each one at least once a year.',
+  titleOf:r=>r.name||'Supplier', subOf:r=>[r.category, r.products].filter(Boolean).join(' · '), badgesOf:r=>supBadge(r),
+  searchText:r=>[r.supNo,r.name,r.category,r.products,r.contactPerson,r.phone].join(' '), sort:(a,b)=>String(a.name||'').localeCompare(String(b.name||'')),
+  addFields:['name','category','products','status','critical','contactPerson','phone'], addDefaults:{status:'Approved', critical:'No', approvedOn:localToday()},
+  segs:[{key:'due', label:'Evaluation due', match:r=>!['Removed','Not approved'].includes(r.status) && (!r.nextEvaluation || isoDue(r.nextEvaluation))},{key:'watch', label:'On watch', match:r=>r.status==='Approved — on watch'},{key:'crit', label:'Critical', match:r=>r.critical==='Yes'}], segAllLabel:'All suppliers',
+  tabs:[{key:'main', label:'Supplier', groups:[{fields:[
+      {key:'supNo', label:'Ref no.', required:true},
+      {key:'name', label:'Company name', required:true},
+      {key:'category', label:'Category', type:'select', options:SUP_CATS, required:true},
+      {key:'status', label:'Approval status', type:'select', options:SUP_STATUSES},
+      {key:'products', label:'Products / services', wide:true},
+      {key:'critical', label:'Critical supplier? (affects safety / quality)', type:'select', options:['No','Yes']},
+      {key:'contactPerson', label:'Contact person'}, {key:'phone', label:'Phone'}, {key:'email', label:'Email', type:'email'},
+      {key:'crNumber', label:'CR number'}, {key:'certInfo', label:'Their ISO / product certificates', placeholder:'e.g. ISO 9001 — exp. 2027; EN 397 helmets'},
+      {key:'approvedOn', label:'Approved on', type:'date'},
+      {key:'nextEvaluation', label:'Next evaluation', type:'date'},
+      {key:'notes', label:'Notes / conditions', type:'textarea', wide:true},
+    ]}]},
+    {key:'sub:evals', label:'Evaluations', sub:'evals'}],
+  subs:{evals:{label:'Supplier evaluations', addLabel:'Add evaluation', fields:[
+      {key:'date', label:'Date', type:'date', required:true},
+      {key:'period', label:'Period', placeholder:'e.g. 2026'},
+      {key:'quality', label:'Quality of product / service (1–5)', type:'number', min:1, max:5},
+      {key:'delivery', label:'Delivery on time (1–5)', type:'number', min:1, max:5},
+      {key:'price', label:'Price & commercial (1–5)', type:'number', min:1, max:5},
+      {key:'hse', label:'HSE / certificates (1–5)', type:'number', min:1, max:5},
+      {key:'docs', label:'Documents & response to problems (1–5)', type:'number', min:1, max:5},
+      {key:'issues', label:'Complaints / NCRs in the period', type:'number', min:0},
+      {key:'evaluatedBy', label:'Evaluated by', required:true},
+      {key:'comments', label:'Comments / improvement required', type:'textarea', wide:true}], defaults:()=>({date:localToday(), period:localToday().slice(0,4)}),
+      sort:(a,b)=>String(b.date||'').localeCompare(String(a.date||'')),
+      title:x=>{ const s=supScore(x), r=ratingOf(s); return `<span class="mono">${esc(isoToDmy(x.date)||'')}</span> ${s===null||!r?'':`<span class="badge ${r.cls}">${s}% · ${r.t}</span>`}`; }, hideInCard:['date'],
+      empty:'No evaluations yet. Score each area 1–5 — the % is calculated; 75 % and above = keep, 60–74 % = on watch, below 60 % = improvement plan or remove.',
+      onSave:(r, list)=>{ const l=list.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')))[0]; if(!l) return {}; const s=supScore(l); return {lastEvalDate:l.date, lastEvalScore:s===null?'':s, nextEvaluation:addMonths(l.date, r.critical==='Yes'?6:12)}; }}},
+  files:[{key:'regFile', label:'Registration / CR / certificates'}],
+  columns:[
+    {label:'Ref', cls:'mono', html:r=>`<strong>${esc(r.supNo||'—')}</strong>`},
+    {label:'Supplier', html:r=>`<div class="wname">${esc(r.name||'—')}</div><div class="wsub">${esc(r.category||'')}${r.products?' · '+esc(String(r.products).slice(0,60)):''}</div>`},
+    {label:'Last score', html:r=>{ const s=r.lastEvalScore, x=ratingOf(s); return s===''||s===undefined||!x?'<span class="wsub">not evaluated</span>':`<span class="badge ${x.cls}">${s}%</span><div class="wsub">${esc(isoToDmy(r.lastEvalDate)||'')}</div>`; }},
+    {label:'Next evaluation', html:r=>isoDateCell(r.nextEvaluation)},
+    {label:'Status', html:r=>supBadge(r)},
+  ],
+  tiles:list=>{ const act=list.filter(r=>!['Removed','Not approved'].includes(r.status)), sc=act.map(r=>Number(r.lastEvalScore)).filter(n=>n>0);
+    return [{label:'Approved suppliers', num:act.filter(r=>/^Approved/.test(r.status||'')).length, sub:`${act.filter(r=>r.critical==='Yes').length} critical`, icon:'checkcircle'},
+      {label:'Evaluation due', num:act.filter(r=>!r.nextEvaluation || isoDue(r.nextEvaluation)).length, cls:act.some(r=>!r.nextEvaluation || isoDue(r.nextEvaluation))?'warn':'ok', sub:'never evaluated or past the date', icon:'clock'},
+      {label:'Average score', num:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%':'—', sub:`${sc.length} evaluated`, icon:'chart'},
+      {label:'On watch', num:act.filter(r=>r.status==='Approved — on watch').length, cls:act.some(r=>r.status==='Approved — on watch')?'warn':'ok', sub:'improvement needed', icon:'alert'}]; },
+});
+/* ---- 5. Customer feedback & satisfaction (ISO 9001 9.1.2) ---- */
+const CF_TYPES=['Satisfaction survey','Compliment','Complaint','Suggestion'];
+const CF_KEYS=[['sQuality','Quality of work'],['sHse','HSE performance'],['sTime','On time'],['sComm','Communication & response'],['sOverall','Overall satisfaction']];
+function cfScore(r){ const ks=CF_KEYS.map(([k])=>Number(r[k])).filter(n=>n>=1&&n<=5); return ks.length?Math.round(ks.reduce((a,b)=>a+b,0)/(ks.length*5)*100):null; }
+function cfBadge(r){ const t=r.fbType||'', s=r.status||'Open'; return `<span class="badge ${t==='Complaint'?'danger':t==='Compliment'?'ok':'muted'}">${esc(t||'—')}</span>${t==='Complaint'||r.actionNeeded==='Yes'?` <span class="badge ${s==='Closed'?'ok':'warn'}">${esc(s)}</span>`:''}`; }
+regDefine({
+  key:'cfb', collection:'custFeedback', singular:'Feedback', title:'Customer Feedback & Satisfaction', tagline:'Surveys · Compliments · Complaints (ISO 9001 9.1.2)',
+  addLabel:'+ Record feedback', noField:'cfNo', noPrefix:'CF', noYear:true, dateField:'date', yearFilter:true, statuses:['Open','Closed'], statusOf:r=>r.status||'Open',
+  searchPlaceholder:'Search client, comment…', emptyEditor:'No feedback yet — once a year ask each main client for a short satisfaction score (1–5 on quality, HSE, time, communication, overall), and record compliments and complaints here. Complaints logged on a project (Project Details → Complaints) stay there too.',
+  titleOf:r=>`${r.client||'Client'} — ${r.fbType||'Feedback'}`, subOf:r=>[isoToDmy(r.date), r.projectId?projectName(r.projectId):'', r.channel].filter(Boolean).join(' · '), badgesOf:r=>cfBadge(r),
+  searchText:r=>[r.cfNo,r.client,r.fbType,r.comments,r.response].join(' '),
+  addFields:['date','client','fbType','projectId','channel'], addDefaults:{status:'Open', fbType:'Satisfaction survey', date:localToday()},
+  segs:[{key:'sv', label:'Surveys', match:r=>r.fbType==='Satisfaction survey'},{key:'cp', label:'Complaints', match:r=>r.fbType==='Complaint'},{key:'op', label:'Open', match:r=>(r.fbType==='Complaint'||r.actionNeeded==='Yes') && (r.status||'Open')!=='Closed'}], segAllLabel:'All feedback',
+  tabs:[{key:'main', label:'Feedback', groups:[{fields:[
+      {key:'cfNo', label:'Ref no.', required:true},
+      {key:'date', label:'Date', type:'date', required:true},
+      {key:'client', label:'Client', required:true, placeholder:'e.g. PDO, OQ, OXY'},
+      {key:'clientPerson', label:'Client person / position'},
+      {key:'projectId', label:'Project', type:'project'},
+      {key:'fbType', label:'Type', type:'select', options:CF_TYPES, required:true},
+      {key:'channel', label:'Received by', type:'select', options:['Survey form','Email','Meeting','Phone','Site visit','Letter','KPI review']},
+    ]},{title:'Scores (surveys) — 1 poor · 3 acceptable · 5 excellent', fields:CF_KEYS.map(([k,l])=>({key:k, label:l+' (1–5)', type:'number', min:1, max:5}))},
+    {title:'Comments & response', fields:[
+      {key:'comments', label:'What the client said', type:'textarea', wide:true},
+      {key:'actionNeeded', label:'Action needed?', type:'select', options:['No','Yes']},
+      {key:'response', label:'Our response / action taken', type:'textarea', wide:true},
+      {key:'owner', label:'Owner'}, {key:'targetDate', label:'Target date', type:'date'},
+      {key:'status', label:'Status', type:'select', options:['Open','Closed']}, {key:'closedDate', label:'Closed on', type:'date'},
+    ]}]},
+    {key:'sub:actions', label:'Actions', sub:'actions'}],
+  subs:{actions:actionSub('Actions')},
+  files:[{key:'surveyFile', label:'Signed survey / letter / email'}],
+  columns:[
+    {label:'Ref', cls:'mono', html:r=>`<strong>${esc(r.cfNo||'—')}</strong><div class="wsub">${esc(isoToDmy(r.date)||'')}</div>`},
+    {label:'Client', html:r=>`<div class="wname">${esc(r.client||'—')}</div><div class="wsub">${esc(r.projectId?projectName(r.projectId):'')}</div>`},
+    {label:'Type', html:r=>cfBadge(r)},
+    {label:'Score', html:r=>{ const s=cfScore(r), x=ratingOf(s); return s===null||!x?'<span class="wsub">—</span>':`<span class="badge ${x.cls}">${s}%</span>`; }},
+    {label:'Comment', html:r=>`<span class="wsub" style="margin:0;">${esc(String(r.comments||'').slice(0,110))}</span>`},
+  ],
+  tiles:list=>{ const y=localToday().slice(0,4), Y=list.filter(r=>String(r.date||'').startsWith(y)), sv=Y.map(cfScore).filter(n=>n!==null);
+    return [{label:`Satisfaction ${y}`, num:sv.length?Math.round(sv.reduce((a,b)=>a+b,0)/sv.length)+'%':'—', cls:sv.length?(sv.reduce((a,b)=>a+b,0)/sv.length>=75?'ok':'warn'):'', sub:`${sv.length} survey${sv.length===1?'':'s'} scored`, icon:'chart'},
+      {label:'Compliments', num:Y.filter(r=>r.fbType==='Compliment').length, cls:'ok', sub:'this year', icon:'checkcircle'},
+      {label:'Complaints', num:Y.filter(r=>r.fbType==='Complaint').length, sub:`${list.filter(r=>r.fbType==='Complaint' && (r.status||'Open')!=='Closed').length} still open`, icon:'alert'},
+      {label:'Clients surveyed', num:new Set(Y.filter(r=>r.fbType==='Satisfaction survey').map(r=>String(r.client||'').trim().toLowerCase())).size, sub:'different clients this year', icon:'users'}]; },
+});
+/* ---- 6. Nonconformities — NCR register (ISO 9001 8.7 / 10.2) ---- */
+const NCR_SOURCES=['Inspection / QC check','Client complaint','Internal audit','External / client audit','Supplier delivery','Process / work method','Document / record','Other'];
+const NCR_TYPES=['Work / product','Service','Process','Supplier / purchased item','Documentation'];
+const NCR_STATUSES=['Open','Action in progress','Closed — verified'];
+function ncrBadge(r){ const s=r.status||'Open'; return `<span class="badge ${s==='Closed — verified'?'ok':r.severity==='Major'?'danger':'warn'}">${esc(s)}</span>${r.severity?` <span class="badge ${r.severity==='Major'?'danger':'muted'}">${esc(r.severity)}</span>`:''}`; }
+regDefine({
+  key:'ncr', collection:'ncrs', singular:'Nonconformity', title:'Nonconformities (NCR)', tagline:'Identify · Contain · Root cause · Correct · Verify (ISO 9001 8.7 / 10.2)',
+  addLabel:'+ Raise NCR', noField:'ncrNo', noPrefix:'NCR', noYear:true, dateField:'date', yearFilter:true, statuses:NCR_STATUSES, statusOf:r=>r.status||'Open',
+  searchPlaceholder:'Search NCR, description, project…', emptyEditor:'No NCRs yet — raise one whenever work, a service, a purchased item or a process does not meet the requirement (client spec, drawing, procedure). HSE incidents stay in the Incident Register.',
+  titleOf:r=>String(r.description||'Nonconformity').slice(0,80), subOf:r=>[isoToDmy(r.date), r.source, r.projectId?projectName(r.projectId):''].filter(Boolean).join(' · '), badgesOf:r=>ncrBadge(r),
+  searchText:r=>[r.ncrNo,r.description,r.source,r.ncType,r.rootCause,r.owner,r.raisedBy].join(' '),
+  addFields:['date','source','ncType','severity','projectId','description','raisedBy'], addDefaults:{status:'Open', severity:'Minor', date:localToday()},
+  segs:[{key:'open', label:'Open', match:r=>(r.status||'Open')!=='Closed — verified'},{key:'major', label:'Major', match:r=>r.severity==='Major'},{key:'od', label:'Overdue', match:r=>(r.status||'Open')!=='Closed — verified' && isoDue(r.targetDate)}], segAllLabel:'All NCRs',
+  tabs:[{key:'main', label:'Nonconformity', groups:[{fields:[
+      {key:'ncrNo', label:'NCR no.', required:true},
+      {key:'date', label:'Date', type:'date', required:true},
+      {key:'source', label:'Found by / source', type:'select', options:NCR_SOURCES, required:true},
+      {key:'ncType', label:'Type', type:'select', options:NCR_TYPES},
+      {key:'severity', label:'Severity', type:'select', options:['Minor','Major']},
+      {key:'projectId', label:'Project', type:'project'},
+      {key:'requirement', label:'Requirement not met (spec / drawing / procedure / PO)', wide:true},
+      {key:'description', label:'What is wrong', type:'textarea', required:true, wide:true},
+      {key:'raisedBy', label:'Raised by'},
+    ]},{title:'Correction & disposition', fields:[
+      {key:'correction', label:'Immediate correction / containment', type:'textarea', wide:true},
+      {key:'disposition', label:'Disposition', type:'select', options:['Rework','Repair','Use as is (concession — client approval)','Reject / replace','Return to supplier','Not applicable']},
+      {key:'clientInformed', label:'Client informed?', type:'select', options:['Not needed','Yes','No']},
+    ]},{title:'Root cause & corrective action', fields:[
+      {key:'rootCause', label:'Root cause (5 Whys)', type:'textarea', wide:true},
+      {key:'owner', label:'Owner'}, {key:'targetDate', label:'Target date', type:'date'},
+      {key:'status', label:'Status', type:'select', options:NCR_STATUSES},
+    ]},{title:'Verification', fields:[
+      {key:'verifiedBy', label:'Verified by'}, {key:'verifiedDate', label:'Verified on', type:'date'},
+      {key:'effective', label:'Corrective action effective?', type:'select', options:['Yes','No — re-open']},
+      {key:'cost', label:'Cost of the NCR (OMR, optional)', type:'number', min:0},
+    ]}]},
+    {key:'sub:actions', label:'Corrective actions', sub:'actions'}],
+  subs:{actions:actionSub('Corrective actions')},
+  files:[{key:'ncrFile', label:'Photos / signed NCR form'}],
+  columns:[
+    {label:'NCR', cls:'mono', html:r=>`<strong>${esc(r.ncrNo||'—')}</strong><div class="wsub">${esc(isoToDmy(r.date)||'')}</div>`},
+    {label:'Nonconformity', html:r=>`<div class="wname">${esc(String(r.description||'—').slice(0,90))}</div><div class="wsub">${esc(r.source||'')}${r.projectId?' · '+esc(projectName(r.projectId)):''}</div>`},
+    {label:'Disposition', html:r=>esc(r.disposition||'—')},
+    {label:'Target', html:r=>(r.status||'Open')==='Closed — verified'?'<span class="wsub">closed</span>':isoDateCell(r.targetDate, 7)},
+    {label:'Status', html:r=>ncrBadge(r)},
+  ],
+  tiles:list=>{ const y=localToday().slice(0,4), open=list.filter(r=>(r.status||'Open')!=='Closed — verified');
+    return [{label:'Open NCRs', num:open.length, cls:open.length?'warn':'ok', sub:`${open.filter(r=>r.severity==='Major').length} major`, icon:'alert'},
+      {label:'Overdue', num:open.filter(r=>isoDue(r.targetDate)).length, cls:open.some(r=>isoDue(r.targetDate))?'danger':'ok', sub:'past the target date', icon:'clock'},
+      {label:`Raised ${y}`, num:list.filter(r=>String(r.date||'').startsWith(y)).length, sub:`${list.filter(r=>String(r.date||'').startsWith(y) && r.source==='Client complaint').length} from client complaints`, icon:'flag'},
+      {label:'Closed & verified', num:list.filter(r=>r.status==='Closed — verified').length, cls:'ok', sub:`${list.filter(r=>r.effective==='No — re-open').length} not effective`, icon:'checkcircle'}]; },
+});
+
+/* =============================== Batch 160: ISO Readiness — clause by clause, where the evidence is in the tracker, green / amber / red,
+   plus "Records to complete" (what an auditor would find missing when sampling). Read-only — it only looks at the data already in the tracker. =============================== */
+let isoStd='all';
+const ISO_ST={ok:{t:'Ready', cls:'ok'}, warn:{t:'Needs attention', cls:'warn'}, bad:{t:'Gap', cls:'danger'}, na:{t:'—', cls:'muted'}};
+function isoSafe(fn){ try{ return fn(); }catch(e){ console.warn('ISO check', e); return {st:'warn', txt:'Could not check — open the section'}; } }
+const isoMonthsAgo=d=>d?Math.floor((Date.now()-new Date(d+'T00:00:00').getTime())/(30.44*864e5)):null;
+function isoLatest(list, k){ return list.map(x=>String(x[k]||'').slice(0,10)).filter(Boolean).sort().pop()||''; }
+function isoChecks(){ const t=localToday(), y=t.slice(0,4), C=[]; const add=(cl, std, title, sec, fn)=>C.push({cl, std, title, sec, ...isoSafe(fn)});
+  const A=['9001','14001','45001'], OH=['45001'], EN=['14001'], Q=['9001'], OE=['14001','45001'];
+  add('4.1 / 4.2', A, 'Context — issues & interested parties', 'isoctx', ()=>{ const L=regActive('isoctx').filter(r=>(r.status||'Current')!=='Archived'), iss=L.filter(r=>r.ctxType!=='Interested party').length, ip=L.filter(r=>r.ctxType==='Interested party').length, od=L.filter(r=>isoDue(r.nextReview)).length;
+    if(!iss || !ip) return {st:'bad', txt:`${iss} issues · ${ip} interested parties — load the starter list and complete it`}; return {st:od?'warn':'ok', txt:`${iss} issues · ${ip} interested parties${od?` · ${od} review overdue`:' · reviewed'}`}; });
+  add('4.3 / certificate', A, 'ISO certificate & scope', 'certs', ()=>{ const L=regActive('certs').filter(r=>certIsIso(r) && certStatus(r)!=='Withdrawn').sort((a,b)=>String(b.expiry||'').localeCompare(String(a.expiry||''))), c=L[0];
+    if(!c) return {st:'bad', txt:'No ISO certificate recorded — add certificate no., body, expiry and surveillance dates'}; const s=certStatus(c), na=certNextAudit(c);
+    return {st:s==='Valid'?'ok':s==='Expiring'?'warn':'bad', txt:`No. ${c.certNumber||'—'} · ${c.issuedBy||''} · expires ${isoToDmy(c.expiry)||'—'} (${s})${na?` · ${na.l} ${isoToDmy(na.d)}`:''}${c.scope?'':' · scope not written'}`}; });
+  add('5.2', A, 'Policy (signed, current, communicated)', 'library', ()=>{ const P=activeLibDocs().filter(d=>d.docType==='Policy' && (d.status||'Current')!=='Obsolete'); if(!P.length) return {st:'bad', txt:'No policy in the QHSE Library'};
+    const od=P.filter(d=>libReview(d).key==='overdue').length; return {st:od?'warn':'ok', txt:`${P.length} polic${P.length===1?'y':'ies'}${od?` · ${od} past review date`:' · in date'}`}; });
+  add('5.4', OH, 'Consultation & participation of workers', 'meetings', ()=>{ const M=regActive('meetings').filter(m=>m.type===MEETING_TYPES[0] && m.status!=='Scheduled'), last=isoLatest(M,'date'), mo=isoMonthsAgo(last), ob=REG.obs?regActive('obs').filter(o=>String(o.date||'')>=dateAdd(t,-90)).length:0;
+    if(!last) return {st:'bad', txt:`No HSE committee meeting recorded · ${ob} observations in 90 days`}; return {st:mo<=3?'ok':'warn', txt:`Last HSE committee meeting ${isoToDmy(last)}${mo>3?' (over 3 months ago)':''} · ${ob} observations in 90 days`}; });
+  add('6.1', A, 'Risks & opportunities (business level)', 'isorisk', ()=>{ const L=regActive('isorisk'), r=L.filter(x=>(x.kind||'Risk')==='Risk').length, o=L.filter(x=>x.kind==='Opportunity').length, od=L.filter(x=>!/^Closed/.test(x.status||'') && isoDue(x.targetDate)).length;
+    if(!r || !o) return {st:'bad', txt:`${r} risks · ${o} opportunities — record both, with actions`}; return {st:od?'warn':'ok', txt:`${r} risk${r===1?'':'s'} · ${o} opportunit${o===1?'y':'ies'}${od?` · ${od} overdue`:''}`}; });
+  add('6.1.2', OH, 'Hazard identification & risk assessment (HIRA / HRA)', 'hira', ()=>{ const H=regActive('hira').filter(x=>(x.status||'Current')!=='Obsolete'), od=H.filter(x=>isoDue(x.reviewDate)).length, hi=H.filter(x=>(rScore(x.resSeverity||x.severity, x.resLikelihood||x.likelihood)||0)>=15).length, hr=REG.hra?regActive('hra').filter(x=>(x.status||'Current')!=='Obsolete').length:0;
+    if(!H.length) return {st:'bad', txt:'Risk Register is empty'}; return {st:od||hi?'warn':'ok', txt:`${H.length} hazards · ${hr} health risks${od?` · ${od} review overdue`:''}${hi?` · ${hi} still extreme after controls`:''}`}; });
+  add('6.1.2', EN, 'Environmental aspects & impacts', 'aspects', ()=>{ const L=regActive('aspects').filter(x=>(x.status||'Current')!=='Obsolete'), od=L.filter(x=>isoDue(x.reviewDate)).length, sg=L.filter(x=>aspSig(x).sig).length;
+    if(!L.length) return {st:'bad', txt:'No aspects recorded'}; return {st:od?'warn':'ok', txt:`${L.length} aspects · ${sg} significant${od?` · ${od} review overdue`:''}`}; });
+  add('6.1.3 / 9.1.2', OE, 'Legal & other requirements — compliance evaluation', 'legal', ()=>{ const L=regActive('legal').filter(x=>x.status!=='Not applicable'), ne=L.filter(x=>(x.status||'Not evaluated')==='Not evaluated').length, nc=L.filter(x=>x.status==='Non-compliant').length, od=L.filter(x=>isoDue(x.nextEvaluation)).length, pe=L.filter(x=>isoDue(x.permitExpiry)).length;
+    if(!L.length) return {st:'bad', txt:'Legal Register is empty'}; return {st:nc||pe?'bad':(ne||od)?'warn':'ok', txt:`${L.length} requirements · ${L.filter(x=>x.status==='Compliant').length} compliant${nc?` · ${nc} non-compliant`:''}${ne?` · ${ne} not evaluated`:''}${od?` · ${od} evaluation overdue`:''}${pe?` · ${pe} permit expired`:''}`}; });
+  add('6.2', A, 'Objectives & plans to achieve them', 'objectives', ()=>{ const O=regActive('objectives').filter(o=>!o.year || String(o.year)===y); if(!O.length) return {st:'bad', txt:`No objectives for ${y}`};
+    const risk=O.filter(o=>['At risk','Not achieved'].includes(o.status)).length; return {st:risk?'warn':'ok', txt:`${O.length} objectives ${y} · ${O.filter(o=>o.status==='Achieved').length} achieved · ${O.filter(o=>o.status==='On track').length} on track${risk?` · ${risk} at risk / not achieved`:''}`}; });
+  add('7.1.5', A, 'Monitoring & measuring equipment calibrated', 'vehicles', ()=>{ const L=activeEquipment().filter(e=>e.category==='calibration'), ex=L.filter(e=>e.expiry && e.expiry<t).length;
+    if(!L.length) return {st:'warn', txt:'No calibrated instruments recorded (gas detectors, gauges, torque wrenches…)'}; return {st:ex?'bad':'ok', txt:`${L.length} instruments${ex?` · ${ex} calibration expired`:' · all in calibration'}`}; });
+  add('7.2', A, 'Competence — training matrix', 'workforce', ()=>{ const p=trainingCompliancePct(); if(p===null) return {st:'warn', txt:'Training matrix roles not set'}; return {st:p>=90?'ok':p>=75?'warn':'bad', txt:`PDO / mandatory training compliance ${p}% (target 90 %+)`}; });
+  add('7.3', A, 'Awareness — inductions', 'workforce', ()=>{ const W=activeWorkers().filter(w=>(w.status||'active')==='active'), miss=W.filter(w=>aggFor(w,'inductions').status==='missing').length;
+    return {st:!miss?'ok':miss<=W.length*0.1?'warn':'bad', txt:`${W.length-miss} of ${W.length} active workers have an induction record${miss?` · ${miss} missing`:''}`}; });
+  add('7.4', A, 'Communication (TBTs, alerts, meetings)', 'report', ()=>{ const m=computeReportMetrics(liveReportEntries().filter(e=>String(e.date||'').slice(0,7)===t.slice(0,7) || String(e.date||'').slice(0,7)===monthAdd(t.slice(0,7),-1))), al=REG.alerts?regActive('alerts').filter(a=>String(a.date||a.createdAt||'')>=dateAdd(t,-180)).length:0;
+    return {st:m.tbt?'ok':'warn', txt:`${m.tbt} TBTs (last 2 months) · ${al} safety alerts in 6 months`}; });
+  add('7.5', A, 'Documented information — control & review', 'library', ()=>{ const D=activeLibDocs().filter(d=>(d.status||'Current')!=='Obsolete'), od=D.filter(d=>libReview(d).key==='overdue').length, nd=D.filter(d=>libReview(d).key==='none').length;
+    if(!D.length) return {st:'bad', txt:'QHSE Library is empty'}; return {st:od>D.length*0.1?'bad':(od||nd)?'warn':'ok', txt:`${D.length} documents${od?` · ${od} past review date`:''}${nd?` · ${nd} without a review date`:''}`}; });
+  add('8.1', A, 'Operational control — inspections', 'insp', ()=>{ const S=inspItemsDue().map(r=>inspState(r)).filter(Boolean), ov=S.filter(s=>s.st==='over').length, nv=S.filter(s=>s.st==='never').length, nf=S.filter(s=>s.notFit).length;
+    if(!S.length) return {st:'warn', txt:'No items set for inspection'}; return {st:(ov+nv)>S.length*0.2||nf?'bad':(ov||nv)?'warn':'ok', txt:`${S.length} items · ${S.filter(s=>s.st==='ok'||s.st==='due').length} in date${ov?` · ${ov} overdue`:''}${nv?` · ${nv} never inspected`:''}${nf?` · ${nf} not fit for use`:''}`}; });
+  add('8.1.3', OE, 'Management of change', 'moc', ()=>{ const L=regActive('moc'), ex=L.filter(r=>r.permanence==='Temporary' && isoDue(r.tempEnd) && !['Closed','Rejected'].includes(r.status)).length, rv=L.filter(r=>r.status==='Implemented' && !r.reviewDate).length;
+    return {st:ex?'bad':rv?'warn':'ok', txt:`${L.length} changes${ex?` · ${ex} temporary change expired`:''}${rv?` · ${rv} post-change review missing`:''}`}; });
+  add('8.1.4', OH, 'Contractors (subcontractors)', 'subcons', ()=>{ const L=regActive('subcons').filter(r=>r.status!=='Rejected'), ev=L.filter(r=>!r.nextEvaluation || isoDue(r.nextEvaluation)).length, dx=L.filter(r=>isoDue(r.crExpiry)||isoDue(r.insuranceExpiry)).length;
+    if(!L.length) return {st:'warn', txt:'No subcontractors recorded'}; return {st:dx?'bad':ev?'warn':'ok', txt:`${L.length} subcontractors${ev?` · ${ev} evaluation due`:''}${dx?` · ${dx} CR / insurance expired`:''}`}; });
+  add('8.2', OE, 'Emergency preparedness — drills', 'drills', ()=>{ const D=regActive('drills').filter(d=>String(d.date||'')<=t), last=isoLatest(D,'date'), mo=isoMonthsAgo(last), yr=D.filter(d=>String(d.date||'').startsWith(y)).length;
+    if(!last) return {st:'bad', txt:'No drill recorded'}; return {st:mo<=6?'ok':'warn', txt:`Last drill ${isoToDmy(last)} · ${yr} drills in ${y}`}; });
+  add('8.4', Q, 'External providers — supplier evaluation', 'supp', ()=>{ const L=regActive('supp').filter(r=>!['Removed','Not approved'].includes(r.status)), due=L.filter(r=>!r.nextEvaluation || isoDue(r.nextEvaluation)).length;
+    if(!L.length) return {st:'bad', txt:'No approved supplier list'}; return {st:due>L.length*0.3?'bad':due?'warn':'ok', txt:`${L.length} suppliers${due?` · ${due} evaluation due`:' · all evaluated'}`}; });
+  add('8.7 / 10.2', Q, 'Nonconforming outputs (NCR)', 'ncr', ()=>{ const L=regActive('ncr'), op=L.filter(r=>(r.status||'Open')!=='Closed — verified'), od=op.filter(r=>isoDue(r.targetDate)).length;
+    return {st:od?'bad':op.length?'warn':'ok', txt:L.length?`${L.length} NCRs · ${op.length} open${od?` · ${od} overdue`:''}`:'No NCRs raised — fine if there were none; raise one for any work not meeting the requirement'}; });
+  add('9.1', A, 'Monitoring & measurement — monthly figures', 'report', ()=>{ const pm=monthAdd(t.slice(0,7),-1), mh=computeReportMetrics(liveReportEntries().filter(e=>String(e.date||'').slice(0,7)===pm)).manHours;
+    return {st:mh>0?'ok':'bad', txt:mh>0?`${monthLabel(pm)}: ${Math.round(mh).toLocaleString('en-GB')} man-hours recorded`:`No man-hours for ${monthLabel(pm)} yet`}; });
+  add('9.1.2', Q, 'Customer satisfaction', 'cfb', ()=>{ const L=regActive('cfb').filter(r=>String(r.date||'')>=dateAdd(t,-365)), sv=L.map(cfScore).filter(n=>n!==null), avg=sv.length?Math.round(sv.reduce((a,b)=>a+b,0)/sv.length):null, cp=regActive('cfb').filter(r=>r.fbType==='Complaint' && (r.status||'Open')!=='Closed').length;
+    if(!sv.length) return {st:'bad', txt:'No client satisfaction score in the last 12 months'}; return {st:avg>=75&&!cp?'ok':'warn', txt:`${avg}% average (${sv.length} survey${sv.length===1?'':'s'}, 12 months)${cp?` · ${cp} complaint${cp===1?'':'s'} open`:''}`}; });
+  add('9.2', A, 'Internal audit programme & findings', 'audits', ()=>{ const st=audProgStats(y), open=activeAudits().reduce((n,a)=>n+findingCounts(a).open,0), od=activeAudits().reduce((n,a)=>n+findingCounts(a).overdue,0);
+    if(!st.total) return {st:'bad', txt:`No internal audit programme for ${y}`}; return {st:od||st.overdue?'warn':'ok', txt:`${y}: ${st.done} of ${st.total} audits done${st.overdue?` · ${st.overdue} overdue`:''} · ${open} findings open${od?` (${od} overdue)`:''}`}; });
+  add('9.3', A, 'Management review', 'meetings', ()=>{ const M=regActive('meetings').filter(m=>m.type===MEETING_TYPES[1] && m.status!=='Scheduled'), last=isoLatest(M,'date'), mo=isoMonthsAgo(last);
+    if(!last) return {st:'bad', txt:'No management review recorded'}; return {st:mo<=12?'ok':'bad', txt:`Last management review ${isoToDmy(last)}${mo>12?' — over 12 months ago':''}`}; });
+  add('10.2', A, 'Incidents & corrective actions closed on time', 'actions', ()=>{ const L=collectAllActions().filter(a=>a.status!=='Closed'), od=L.filter(a=>complaintOverdueDays(a)).length, inc=activeIncidents().filter(i=>!/closed/i.test(i.status||'') && String(i.date||'')<dateAdd(t,-30)).length;
+    return {st:od>5||inc?'bad':od?'warn':'ok', txt:`${L.length} actions open · ${od} overdue${inc?` · ${inc} incidents open over 30 days`:''}`}; });
+  return C; }
+/* records an auditor would find missing when sampling */
+function isoRecordGaps(){ const t=localToday(), G=[]; const add=(n, t2, sec, hint)=>{ if(n) G.push({n, t:t2, sec, hint}); };
+  isoSafe(()=>{ const W=activeWorkers().filter(w=>(w.status||'active')==='active');
+    add(W.filter(w=>aggFor(w,'inductions').status==='missing').length, 'active workers without an induction record', 'workforce', 'Workforce → Induction → Give induction / Old paper record');
+    add(W.filter(w=>!w.dateOfJoining).length, 'active workers without a date of joining', 'workforce', 'Workforce → worker → Profile');
+    add(W.filter(w=>medRequired(w) && ['none','expired','unfit'].includes(medicalStatus(w).status)).length, 'workers needing medical fitness — missing / expired', 'workforce', 'Workforce → worker → Medical');
+    add(W.filter(w=>!w.civilId).length, 'active workers without Civil ID', 'workforce', 'Workforce → worker → Profile');
+    let pp=0; for(const w of W) for(const r of (w.ppeIssued||[])) if(r.needConfirm && !r.receivedAt && String(r.date||'')<dateAdd(t,-7)) pp++; add(pp, 'PPE items issued over a week ago and not signed', 'workforce', 'Workforce → PPE → Waiting for the worker\'s signature'); return 0; });
+  isoSafe(()=>{ const y=t.slice(0,4), byM={}; for(const e of liveReportEntries()) if(e.category==='manHours'){ const m=String(e.date||'').slice(0,7); if(m.startsWith(y) && m<t.slice(0,7)) byM[m]=(byM[m]||0)+(Number(e.hours)||0); }
+    const months=[]; for(let m=y+'-01'; m<t.slice(0,7); m=monthAdd(m,1)) months.push(m); const vals=months.map(m=>byM[m]||0).filter(v=>v>0).sort((a,b)=>a-b), med=vals.length?vals[Math.floor(vals.length/2)]:0;
+    const miss=months.filter(m=>!(byM[m]>0)), low=months.filter(m=>byM[m]>0 && med && byM[m]<med*0.4);
+    if(miss.length) G.push({n:miss.length, t:`month${miss.length===1?'':'s'} ${y} without man-hours (${miss.map(m=>monthLabel(m).split(' ')[0].slice(0,3)).join(', ')})`, sec:'report', hint:'Monthly Report → Man-hours'});
+    if(low.length) G.push({n:low.length, t:`month${low.length===1?'':'s'} with unusually low man-hours — check (${low.map(m=>`${monthLabel(m).split(' ')[0].slice(0,3)} ${Math.round(byM[m]).toLocaleString('en-GB')} h`).join(', ')})`, sec:'report', hint:`Median month ${Math.round(med).toLocaleString('en-GB')} h`}); return 0; });
+  isoSafe(()=>{ add(activeLibDocs().filter(d=>libReview(d).key==='overdue').length, 'library documents past their review date', 'library', 'QHSE Library → filter Review overdue');
+    const S=inspItemsDue().map(r=>inspState(r)).filter(Boolean); add(S.filter(s=>s.st==='over'||s.st==='never').length, 'inspections overdue / never done', 'insp', 'Inspections → due list');
+    add(activeEquipment().filter(e=>e.expiry && e.expiry<t && e.category!=='chemicals').length, 'equipment items with expired TPI / inspection / calibration', 'vehicles', 'Plant & Equipment → Expired');
+    add(collectAllActions().filter(a=>a.status!=='Closed' && complaintOverdueDays(a)).length, 'overdue actions (all sources)', 'actions', 'Action Tracker → Overdue');
+    add(regActive('legal').filter(x=>(x.status||'Not evaluated')==='Not evaluated').length, 'legal requirements never evaluated', 'legal', 'Legal Register → Record evaluation'); return 0; });
+  return G; }
+function isoReadyRender(){ const el=document.getElementById('isoBody'); if(!el || !auth.currentUser) return; const sec=document.getElementById('isoreadySection'); if(sec && sec.hidden) return;
+  const all=isoChecks(), L=all.filter(c=>isoStd==='all' || c.std.includes(isoStd)), cnt=k=>L.filter(c=>c.st===k).length, G=isoRecordGaps();
+  const pct=L.length?Math.round((cnt('ok')+cnt('warn')*0.5)*100/L.length):0;
+  el.innerHTML=`<div class="iso-bar"><div class="seg-tabs">${[['all','All standards'],['45001','ISO 45001'],['14001','ISO 14001'],['9001','ISO 9001']].map(([k,l])=>`<button type="button" class="seg-btn ${isoStd===k?'active':''}" data-iso-std="${k}">${l}</button>`).join('')}</div>
+      <span class="iso-acts"><button type="button" class="btn btn-sm" id="isoRefresh">↻ Refresh</button><button type="button" class="btn btn-sm" id="isoPdf">${ic('download')} PDF for the auditor</button></span></div>
+    <div class="tiles tiles-4">
+      <div class="tile"><div class="tile-head"><div class="tile-icon">${ic('target')}</div><div class="tile-label">Readiness</div></div><div class="tile-num ${pct>=85?'ok':pct>=65?'warn':'danger'}">${pct}%</div><div class="tile-sub">ready = 1 · needs attention = ½</div></div>
+      <div class="tile"><div class="tile-head"><div class="tile-icon">${ic('checkcircle')}</div><div class="tile-label">Ready</div></div><div class="tile-num ok">${cnt('ok')}</div><div class="tile-sub">of ${L.length} clauses</div></div>
+      <div class="tile"><div class="tile-head"><div class="tile-icon">${ic('hourglass')}</div><div class="tile-label">Needs attention</div></div><div class="tile-num ${cnt('warn')?'warn':'ok'}">${cnt('warn')}</div><div class="tile-sub">evidence there, something due</div></div>
+      <div class="tile"><div class="tile-head"><div class="tile-icon">${ic('stop')}</div><div class="tile-label">Gaps</div></div><div class="tile-num ${cnt('bad')?'danger':'ok'}">${cnt('bad')}</div><div class="tile-sub">no evidence or overdue</div></div></div>
+    <div class="table-wrap"><table class="iso-t"><thead><tr><th>Clause</th><th>Requirement</th><th>Standards</th><th>Status</th><th>What the tracker shows</th><th></th></tr></thead><tbody>
+      ${L.map(c=>`<tr class="iso-${c.st}"><td class="mono">${esc(c.cl)}</td><td><strong>${esc(c.title)}</strong></td><td class="wsub">${c.std.map(s=>'ISO '+s).join(' · ')}</td><td><span class="badge ${ISO_ST[c.st].cls}">${ISO_ST[c.st].t}</span></td><td>${esc(c.txt)}</td><td><button type="button" class="btn btn-sm" data-iso-go="${esc(c.sec)}">Open</button></td></tr>`).join('')}
+    </tbody></table></div>
+    <div class="panel" style="margin-top:14px;"><div class="section-head"><h3>${ic('clipboard')} Records to complete (${G.reduce((n,g)=>n+g.n,0)})</h3><span class="wsub">what an auditor would find missing when sampling</span></div>
+      ${G.length?G.map(g=>`<div class="ind-mrow"><span><span class="badge ${g.n>10?'danger':'warn'}">${g.n}</span> <strong>${esc(g.t)}</strong> <span class="wsub">· ${esc(g.hint)}</span></span><button type="button" class="btn btn-sm" data-iso-go="${esc(g.sec)}">Open</button></div>`).join(''):'<p class="wsub">Nothing missing — well done.</p>'}</div>
+    <p class="wsub" style="margin-top:10px;">The tracker holds the evidence; certification also needs things only people can show — top management commitment, trained internal auditors, and the records being real and current. Gaps here are what the auditor is most likely to raise.</p>`; }
+function isoGo(sec){ const b=document.querySelector(`.sidenav-btn[data-section="${sec}"]`); if(b) b.click(); window.scrollTo(0,0); }
+function isoReadyPdf(){ if(!compPdfReady()) return; const all=isoChecks(), L=all.filter(c=>isoStd==='all' || c.std.includes(isoStd)), G=isoRecordGaps();
+  const doc=pdfDoc({unit:'pt', format:'a4', orientation:'landscape', docKey:'isoReady', docSub:`${isoStd==='all'?'ISO 9001 · ISO 14001 · ISO 45001':'ISO '+isoStd} · ${isoToDmy(localToday())}`}), g=compGrid(doc, 32), CW=g.CW, LBL=g.LBL;
+  const cnt=k=>L.filter(c=>c.st===k).length; g.title('ISO READINESS — EVIDENCE IN THE HSE TRACKER', `${cnt('ok')} ready · ${cnt('warn')} attention · ${cnt('bad')} gaps`);
+  const w=[70, 210, 90, 80, CW-450]; g.row([{t:'Clause', w:w[0], bold:true, fill:LBL},{t:'Requirement', w:w[1], bold:true, fill:LBL},{t:'Standards', w:w[2], bold:true, fill:LBL},{t:'Status', w:w[3], bold:true, fill:LBL},{t:'Evidence / finding', w:w[4], bold:true, fill:LBL}]);
+  for(const c of L) g.row([{t:c.cl, w:w[0], size:8},{t:c.title, w:w[1], size:8, bold:true},{t:c.std.map(s=>'ISO '+s).join(', '), w:w[2], size:7.6},{t:ISO_ST[c.st].t, w:w[3], size:8, bold:true, color:c.st==='bad'?g.RED:c.st==='warn'?[160,110,0]:[20,120,60]},{t:c.txt, w:w[4], size:8}]);
+  if(G.length){ g.head('RECORDS TO COMPLETE'); for(const x of G) g.row([{t:String(x.n), w:70, size:8, bold:true},{t:x.t, w:CW-70-230, size:8},{t:x.hint, w:230, size:7.6}]); }
+  doc.save(`ISO_Readiness_${localToday()}.pdf`); }
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('[data-iso-std],[data-iso-go],#isoRefresh,#isoPdf'); if(!b) return;
+  if(b.dataset.isoStd){ isoStd=b.dataset.isoStd; isoReadyRender(); return; } if(b.dataset.isoGo){ isoGo(b.dataset.isoGo); return; }
+  if(b.id==='isoRefresh'){ isoReadyRender(); toast('Updated'); return; } if(b.id==='isoPdf'){ isoReadyPdf(); } });
 
 /* =============================== OBSERVATIONS =============================== */
 const OBS_TYPES=['Unsafe act','Unsafe condition','Positive','Environmental'];
@@ -22196,11 +22659,12 @@ document.addEventListener('DOMContentLoaded', ()=>{
     btn.addEventListener('click', ()=>{
       const section=btn.dataset.section;
       document.querySelectorAll('.sidenav-btn[data-section]').forEach(b=>b.classList.toggle('active', b===btn));
-      const SECTIONS={workforce:'workforceSection', vehicles:'vehiclesSection', site:'siteSection', comp:'compSection', report:'reportSection', incidents:'incidentsSection', library:'librarySection', audits:'auditsSection', assurance:'assuranceSection', schedule:'scheduleSection', actions:'actionsSection', calendar:'calendarSection', activity:'activitySection', ...Object.fromEntries(Object.keys(REG).map(k=>[k, k+'Section']))};
+      const SECTIONS={workforce:'workforceSection', vehicles:'vehiclesSection', site:'siteSection', comp:'compSection', report:'reportSection', incidents:'incidentsSection', library:'librarySection', audits:'auditsSection', assurance:'assuranceSection', schedule:'scheduleSection', actions:'actionsSection', calendar:'calendarSection', activity:'activitySection', isoready:'isoreadySection', ...Object.fromEntries(Object.keys(REG).map(k=>[k, k+'Section']))};
       for(const [k,id] of Object.entries(SECTIONS)) document.getElementById(id).hidden = section!==k;
       if(section==='objectives' || section==='assurance') refreshLinkedPanels();
       if(section==='comp'){ renderComp(); compRenderTop(); }   // Batch 84
       if(section==='schedule') msRender();   // Batch 119
+      if(section==='isoready') isoReadyRender();   // Batch 160
       if(section==='site'){ if(typeof msTodayRender==='function') msTodayRender(); tbtTodayRender(); if(typeof ptwTodayRender==='function') ptwTodayRender(); if(typeof plRender==='function') plRender(); }   // Batch 92 / 99 / 105
     });
   });
