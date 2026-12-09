@@ -961,38 +961,15 @@ th.mx-cat-opal{box-shadow:inset 0 3px 0 var(--cat-1);} th.mx-cat-client{box-shad
 .rc-chip{display:inline-block; font-size:11.5px; padding:2px 8px; margin:2px 4px 2px 0; border-radius:999px; background:var(--muted-bg); color:var(--ink);} .rc-chip b{color:var(--ok);} .rc-chip.neg b{color:var(--danger);}
 .pc-tiles{display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:8px; margin-bottom:10px;} .pc-tile{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; gap:2px;} .pc-tile strong{font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums;}
 .ind-kinds .seg-btn.active .wsub{color:inherit; opacity:.75;}
-/* ---- Batch 162: LIVE dashboard (own flat navy look, only inside this view) ---- */
-.ldx{background:#0f1623; color:#e6e9ef; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:12px; padding:10px; line-height:1.35;}
-#liveDash{position:fixed; inset:0; z-index:5000; overflow:auto;} .ld-emb{border-radius:8px; margin:0 0 14px; border:1px solid #243046;} .ld-emb:empty{display:none;}
-#liveDash[hidden]{display:none;} body.ld-on{overflow:hidden;}
-.ldx *{box-sizing:border-box;}
-.ld-top{display:flex; align-items:center; gap:12px; background:#17202f; border:1px solid #243046; border-radius:6px; padding:7px 12px; margin-bottom:8px; flex-wrap:wrap;}
-.ld-logo{height:26px; width:auto; background:#fff; border-radius:4px; padding:2px 4px;} .ld-top h1{font-size:15px; font-weight:600; letter-spacing:.2px; margin:0; font-family:inherit;} .ld-top small{color:#8b97ab;}
-.ld-live{display:flex; align-items:center; gap:6px; color:#1baf7a; font-weight:700;} .ld-dot{width:8px; height:8px; border-radius:50%; background:#1baf7a; animation:ldp 1.2s infinite;} @keyframes ldp{50%{opacity:.25}}
-.ld-chips{display:flex; gap:4px; flex-wrap:wrap;} .ld-emb{overflow:hidden; max-width:100%;} .ld-chips:first-of-type{margin-left:auto;} .ld-chip{background:#1f2a3d; border:1px solid #2d3b55; color:#b9c3d6; border-radius:4px; padding:4px 10px; cursor:pointer; font-size:12px; user-select:none;} .ld-chip.on{background:#2a78d6; border-color:#2a78d6; color:#fff;}
-.ld-x{background:#1f2a3d; border:1px solid #2d3b55; color:#e6e9ef; border-radius:4px; width:30px; height:28px; cursor:pointer; font-size:14px;} .ld-x:hover{background:#e34948; border-color:#e34948;}
-.ld-grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px; margin-bottom:8px;}
-.ld-card{background:#17202f; border:1px solid #243046; border-radius:6px; padding:8px 10px; min-width:0;}
-.ld-card h3{font-size:11px; font-weight:600; color:#9fb0c9; text-transform:uppercase; letter-spacing:.5px; margin:0 0 6px; display:flex; justify-content:space-between; gap:8px; font-family:inherit;} .ld-card h3 span{font-weight:400; text-transform:none; color:#6f7d94; text-align:right;}
-.ld-kpi{grid-column:span 3;} .s3{grid-column:span 3;} .s4{grid-column:span 4;} .s5{grid-column:span 5;}
-.ldx .s3, .ldx .s4, .ldx .s5{grid-column-end:auto;}
-.ldx .ld-card.s3{grid-column:span 3;} .ldx .ld-card.s4{grid-column:span 4;} .ldx .ld-card.s5{grid-column:span 5;}
-.ld-kt{display:flex; justify-content:space-between; align-items:flex-end; gap:6px;} .ld-kpi .l{color:#8b97ab; font-size:11px;} .ld-kpi .v{font-size:26px; font-weight:600; line-height:1.1; font-variant-numeric:tabular-nums;} .ld-kpi .d{font-size:11px; margin-top:2px;}
-.ldx .up{color:#1baf7a;} .ldx .dn{color:#e34948;} .ld-mut{color:#6f7d94;} .ld-spk{flex:none;}
-.ld-ch{position:relative; height:170px;} .ld-ch.s{height:140px;} .ld-svg{width:100%; height:100%; display:block;} .ld-svg text{fill:#8b97ab; font-size:10px; font-family:system-ui,sans-serif;} .ld-svg text.v{fill:#e6e9ef; font-weight:600;} .ld-svg text.big{fill:#e6e9ef; font-size:22px; font-weight:600;} .ld-svg text.lg{fill:#b9c3d6; font-size:11px;}
-.ld-lg{display:flex; gap:10px; font-size:10px; color:#9fb0c9; margin-bottom:4px; flex-wrap:wrap;} .ld-lg i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:3px;}
-.ld-hm{display:grid; grid-template-columns:52px repeat(7,1fr); gap:2px; font-size:10px; color:#8b97ab; margin-top:6px;} .ld-hm div{text-align:center; padding:9px 0; border-radius:2px; color:#fff;} .ld-hm div:nth-child(-n+8), .ld-hm .hk{color:#8b97ab; padding:4px 0;} .ld-hm .hk{text-align:left;}
-.ld-m{margin-bottom:7px;} .ld-m .r{display:flex; justify-content:space-between; color:#b9c3d6; margin-bottom:2px;} .ld-m .bar{height:7px; background:#243046; border-radius:4px; overflow:hidden;} .ld-m .bar i{display:block; height:100%; border-radius:4px; transition:width .8s;}
-.ld-pyr div{margin:0 auto 4px; color:#fff; font-size:11px; text-align:center; padding:5px 0; border-radius:2px; transition:width .8s; white-space:nowrap; overflow:hidden;}
-.ld-gv{text-align:center; margin-top:-46px; font-size:24px; font-weight:600;} .ld-gs{text-align:center; color:#8b97ab; font-size:11px; margin-top:12px;}
-.ld-t{width:100%; border-collapse:collapse;} .ld-t th{color:#8b97ab; font-weight:500; text-align:left; padding:3px 4px; border-bottom:1px solid #243046; font-size:11px;} .ld-t td{padding:4px; border-bottom:1px solid #1d283b; color:#e6e9ef;}
-.ld-tag{padding:1px 6px; border-radius:3px; font-size:10px; font-weight:600;} .ld-tag.op{background:#243f6b; color:#8fb8ff;} .ld-tag.od{background:#5a2121; color:#ff9a9a;}
-.ld-feed{height:190px; overflow:hidden;} .ld-ev{display:flex; gap:6px; padding:4px 0; border-bottom:1px solid #1d283b; animation:ldin .5s;} @keyframes ldin{from{opacity:0; transform:translateY(-6px)}} .ld-ev b{font-weight:600; color:#9fb0c9;}
-.ld-empty{color:#6f7d94; padding:24px 6px; text-align:center;} .ld-note{color:#6f7d94; font-size:10px; text-align:center; padding:4px;}
-@media (max-width:1100px){ .ldx .ld-kpi{grid-column:span 6;} .ldx .ld-card.s3, .ldx .ld-card.s4, .ldx .ld-card.s5{grid-column:span 6;} }
-@media (max-width:640px){ .ldx .ld-kpi, .ldx .ld-card.s3, .ldx .ld-card.s4, .ldx .ld-card.s5{grid-column:span 12;} .ld-chips:first-of-type{margin-left:0;} }
-.cc-more{margin:0 0 14px;} .cc-more > summary{cursor:pointer; padding:10px 14px; border:1px solid var(--line); border-radius:6px; background:var(--surface); font-weight:600; color:var(--ink-muted); list-style:none;} .cc-more > summary::-webkit-details-marker{display:none;} .cc-more > summary::before{content:'▸ '; color:var(--accent);} .cc-more[open] > summary{margin-bottom:12px;} .cc-more[open] > summary::before{content:'▾ ';}
-.ldx .ld-fs{background:#2a78d6 !important; border:1px solid #2a78d6 !important; color:#fff !important; border-radius:4px; padding:4px 10px; cursor:pointer; font-size:12px; font-weight:600; box-shadow:none;}
+/* ---- Batch 163: Command Centre bottom row (same look as the rest) ---- */
+.cc-bottom{grid-column:1/-1; display:grid; gap:14px;}
+.cc-brow{display:grid; gap:14px; align-items:stretch;} .cc-b3{grid-template-columns:repeat(3, minmax(0,1fr));} .cc-b2{grid-template-columns:repeat(2, minmax(0,1fr));}
+@media (max-width:1100px){ .cc-b3, .cc-b2{grid-template-columns:minmax(0,1fr);} }
+.cc-bottom .cc-panel{display:flex; flex-direction:column;} .cc-bottom .cc-chart{flex:1; display:flex; align-items:center;} .ccb-svg{display:block; width:100%; height:auto;}
+.ccb-big{fill:var(--ink); font-family:var(--font-num); font-size:30px; font-weight:700;} .ccb-lg{fill:var(--ink); font-size:13px;} .ccb-n{font-weight:700;}
+.ccb-lgd{display:flex; gap:12px; flex-wrap:wrap; padding:8px 14px 0; font-size:11.5px; color:var(--ink-muted);} .ccb-lgd i{display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:4px; vertical-align:-1px;}
+.ccb-gauge{position:relative; padding:10px 14px 0; text-align:center;} .ccb-gauge .ccb-svg{max-width:340px; margin:0 auto;} .ccb-gv{margin-top:-58px; font-family:var(--font-num); font-size:34px; font-weight:700; color:var(--ink);} .ccb-gs{font-size:12px; color:var(--ink-muted); margin-top:6px;}
+.ccb-rg{margin:12px 14px 14px;}
 
 /* ---- Batch 161: Command Centre — rows of equal-height cards (no gaps), KPI strip, analytics, PRESENT mode ---- */
 .cc.cc2{display:block;}
@@ -1036,7 +1013,8 @@ body.cc-present .cc2 .cc-kpis{grid-template-columns:repeat(8, minmax(0,1fr));} @
 body.cc-present{padding:0 !important;}
 body.cc-present .sidenav, body.cc-present .app-content > *:not(#reportSection), body.cc-present #reportSection > *:not(#commandCentre), body.cc-present .cc-tool, body.cc-present .cc-edit, body.cc-present .lti-base, body.cc-present .star-strip{display:none !important;}
 body.cc-present .app-shell{display:block;} body.cc-present #reportSection{display:block !important; padding:0 18px 18px;}
-body.cc-present .cc-phead{position:sticky; top:0; z-index:50; display:grid !important; grid-template-columns:minmax(0,1.3fr) auto minmax(0,1.3fr); align-items:center; gap:14px; padding:10px 4px 12px; margin:0 0 14px; background:var(--bg); border-bottom:1px solid var(--line);}
+body.cc-present #commandCentre > .cc-phead{grid-column:1/-1;}
+body.cc-present .cc-phead{position:sticky; top:0; z-index:50; display:grid !important; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:14px; padding:10px 4px 12px; margin:0 0 14px; background:var(--bg); border-bottom:1px solid var(--line);}
 :root:not([data-theme="light"]) body.cc-present .cc-phead{background:linear-gradient(180deg, #041a36, rgba(4,26,54,.96));}
 .cc-ph-l{display:flex; align-items:center; gap:12px; min-width:0;} .cc-ph-logo{height:40px; width:auto;} .cc-ph-t{font-family:var(--font-display); font-weight:800; font-size:20px; letter-spacing:.04em; text-transform:uppercase;} .cc-ph-s{font-size:12.5px; color:var(--ink-muted);}
 .cc-ph-m{display:flex; flex-direction:column; align-items:center; gap:6px;} .cc-ph-page{font-family:var(--font-display); font-weight:700; font-size:16px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent);}
@@ -1047,7 +1025,7 @@ body.cc-present .cc-phead{position:sticky; top:0; z-index:50; display:grid !impo
 @keyframes ccbar{from{width:0} to{width:100%}}
 body.cc-present.cc-paged .cc-page:not(.on){display:none;} body.cc-present.cc-paged .cc-page.on{animation:ccfade .45s ease;}
 @keyframes ccfade{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
-body.cc-present .cc-more > summary, body.cc-present #ldEmbed{display:none !important;} body.cc-present .cc-kpi-v{font-size:34px;} body.cc-present #commandCentre .cc-page .btn{display:none !important;} body.cc-present .cc-chart svg{max-height:29vh; margin:0 auto;} body.cc-present .cc-mini{align-content:center;} body.cc-present .cc-title{font-size:15.5px;}
+body.cc-present #commandCentre .cc-panel .btn{display:none !important;} body.cc-present .cc-chart svg{max-height:29vh; margin:0 auto;} body.cc-present .cc-mini{align-content:center;} body.cc-present .cc-title{font-size:15.5px;}
 @media (max-width:900px){ body.cc-present .cc-phead{grid-template-columns:1fr; text-align:center;} .cc-ph-l, .cc-ph-r{justify-content:center;} }
 @media print{ .cc-tool .btn{display:none;} }
 
@@ -1874,24 +1852,16 @@ label.ind-topic, .ind-ed label.hse-sig-file{flex-direction:row !important;} .ind
         </form>
       </div>
 
-      <section class="cc cc2" id="commandCentre" aria-label="HSE Command Centre">
+      <div class="cc-tool"><div class="cc-tool-t">HSE Command Centre <small id="ccToolScope"></small></div><span class="cc-tool-b"><button type="button" class="btn btn-sm btn-primary" id="ccPresentBtn" title="Full screen for presenting — no menu (Esc to exit)">⛶ Present</button></span></div>
+      <section class="cc" id="commandCentre" aria-label="HSE Command Centre">
         <div class="cc-phead" id="ccPhead" hidden>
           <div class="cc-ph-l"><img src="logo.png" alt="" class="cc-ph-logo"><div><div class="cc-ph-t">HSE Performance Dashboard</div><div class="cc-ph-s" id="ccPhScope"></div></div></div>
-          <div class="cc-ph-m"><span class="cc-ph-page" id="ccPhPage"></span><span class="cc-ph-dots" id="ccPhDots"></span></div>
-          <div class="cc-ph-r"><span class="cc-ph-clock" id="ccPhClock"></span>
-            <button type="button" class="cc-pbtn" data-ccp="prev" title="Previous page (←)">‹</button><button type="button" class="cc-pbtn" data-ccp="play" id="ccPlayBtn" title="Change page every 30 s">⏸</button><button type="button" class="cc-pbtn" data-ccp="next" title="Next page (→)">›</button>
-            <button type="button" class="cc-pbtn" data-ccp="all" id="ccAllBtn" title="Show all pages (scroll)">▦</button><button type="button" class="cc-pbtn cc-pexit" data-ccp="exit" title="Exit (Esc)">✕</button></div>
-          <div class="cc-ph-bar"><i id="ccPhBar"></i></div>
+          <div class="cc-ph-r"><span class="cc-ph-clock" id="ccPhClock"></span><button type="button" class="cc-pbtn cc-pexit" data-ccp="exit" title="Exit (Esc)">✕</button></div>
         </div>
-        <div class="ldx ld-emb" id="ldEmbed"></div>
-        <details class="cc-more" id="ccMore"><summary>Detailed panels — safety performance, training dials, competency, medical, driving, permits, workload</summary>
-        <div class="cc-tool"><div class="cc-tool-t">HSE Command Centre <small id="ccToolScope"></small></div><span class="cc-tool-b"><button type="button" class="btn btn-sm" id="ccPresentBtn" title="The four dashboard pages full screen, changing every 30 s (Esc to exit)">Present pages</button></span></div>
-        <div class="cc-page" data-ccpage="0" data-title="Overview">
-          <div class="cc-row cc-kpis" id="ccKpi"></div>
-          <div class="cc-row cc-r-21">
-            <div class="cc-panel">
-              <div class="cc-title">Safety performance <small id="ccScope"></small><button type="button" class="btn btn-sm cc-edit" id="ltiBaseEdit" hidden><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> LTI record</button></div>
-              <form class="lti-base" id="ltiBaseForm" hidden>
+        <div class="cc-stack">
+          <div class="cc-panel">
+            <div class="cc-title">Safety performance <small id="ccScope"></small><button type="button" class="btn btn-sm" id="ltiBaseEdit" hidden><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> LTI record</button></div>
+            <form class="lti-base" id="ltiBaseForm" hidden>
               <div class="subhead" style="margin-top:0;">Company LTI record before the tracker</div>
               <div class="form-grid">
                 <label>This date is<select data-ltib="ltiBaseKind"><option value="start">LTI-free start (no LTI ever)</option><option value="lti">Our last LTI date</option></select></label>
@@ -1902,55 +1872,35 @@ label.ind-topic, .ind-ed label.hse-sig-file{flex-direction:row !important;} .ind
               <p class="wsub" style="margin:6px 0 0;">If Burhan has never had a lost-time injury, choose <b>LTI-free start</b> and enter the company start date — the dashboard then shows "no LTI since" that date. If there was an LTI, choose <b>Our last LTI date</b>. The counter uses it until a newer LTI is recorded in the tracker, then restarts from that LTI automatically. It applies to the company and division views; a single project counts from its own first entry. If you know the LTI-free man-hours up to a month end, enter them — man-hours logged in the tracker after that month are added on top.</p>
               <div class="form-actions" style="margin-top:10px;"><button type="button" class="btn btn-sm" id="ltiBaseCancel">Cancel</button><button type="submit" class="btn btn-primary btn-sm">Save LTI record</button></div>
             </form>
-              <div class="cc-cluster" id="ccCluster"></div>
-            </div>
-            <div class="cc-panel"><div class="cc-title">Compliance now <small id="ccMiniScope">company-wide</small></div><div class="cc-mini" id="ccMini"></div></div>
+            <div class="cc-cluster" id="ccCluster"></div>
           </div>
+          <div class="cc-panel">
+            <div class="cc-title">Training compliance — PDO training <small>required trainings in date — Client and Burhan internal shown under each dial</small></div>
+            <div class="cc-gauges" id="ccGauges"></div>
+          </div>
+          <div class="cc-panel cc-comp-panel" id="ccComp"></div>
+          <div class="cc-panel" id="ccTrainHours"></div>
+          <div class="cc-panel">
+            <div class="cc-title">HSE targets <small id="ccTargetsYear"></small><button type="button" class="btn btn-sm" id="ccTargetsEdit" hidden><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Set targets</button></div>
+            <div id="ccTargets"></div>
+          </div>
+          <div class="cc-panel" id="ccDriving"></div>
         </div>
-        <div class="cc-page" data-ccpage="1" data-title="Trends & analytics">
-          <div class="cc-row cc-r-2">
-            <div class="cc-panel"><div class="cc-title">Safe man-hours <small>last 12 months</small></div><div class="cc-chart" id="ccLine"></div></div>
-            <div class="cc-panel"><div class="cc-title">Proactive activities <small>TBTs, training, inductions, visits, audits, inspections</small></div><div class="cc-chart" id="ccBars"></div></div>
-          </div>
-          <div class="cc-row cc-r-3">
-            <div class="cc-panel" id="ccPyramid"></div>
-            <div class="cc-panel" id="ccObsTop"></div>
-            <div class="cc-panel" id="ccRatio"></div>
-          </div>
-          <div class="cc-row cc-r-1"><div class="cc-panel" id="ccDivs"></div></div>
+        <div class="cc-stack">
+          <div class="cc-panel"><div class="cc-title">Safe man-hours <small>last 12 months</small></div><div class="cc-chart" id="ccLine"></div></div>
+          <div class="cc-panel"><div class="cc-title">Proactive activities <small>TBTs, training, inductions, visits, audits, inspections</small></div><div class="cc-chart" id="ccBars"></div></div>
+          <div class="cc-panel"><div class="cc-title">Compliance now <small id="ccMiniScope">company-wide</small></div><div class="cc-mini" id="ccMini"></div></div>
+          <div class="cc-panel" id="ccPtw"></div>
+          <div class="cc-panel" id="ccWl"></div>
+          <div class="cc-panel" id="ccMs"></div>
+          <div class="cc-panel" id="ccMed"></div>
+          <div class="cc-panel" id="ccDrvTrend"></div>
+          <div class="cc-panel" id="ccExtras"></div>
         </div>
-        <div class="cc-page" data-ccpage="2" data-title="Compliance & competence">
-          <div class="cc-row cc-r-1">
-            <div class="cc-panel">
-              <div class="cc-title">Training compliance — PDO training <small>required trainings in date — Client and Burhan internal shown under each dial</small></div>
-              <div class="cc-gauges" id="ccGauges"></div>
-            </div>
-          </div>
-          <div class="cc-row cc-r-2">
-            <div class="cc-panel cc-comp-panel" id="ccComp"></div>
-            <div class="cc-panel" id="ccMed"></div>
-          </div>
-          <div class="cc-row cc-r-2">
-            <div class="cc-panel" id="ccTrainHours"></div>
-            <div class="cc-panel">
-              <div class="cc-title">HSE targets <small id="ccTargetsYear"></small><button type="button" class="btn btn-sm cc-edit" id="ccTargetsEdit" hidden><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> Set targets</button></div>
-              <div id="ccTargets"></div>
-            </div>
-          </div>
+        <div class="cc-bottom">
+          <div class="cc-brow cc-b3"><div class="cc-panel" id="ccLead"></div><div class="cc-panel" id="ccLeadLag"></div><div class="cc-panel" id="ccSev"></div></div>
+          <div class="cc-brow cc-b2"><div class="cc-panel" id="ccPyramid"></div><div class="cc-panel" id="ccRatio"></div></div>
         </div>
-        <div class="cc-page" data-ccpage="3" data-title="Driving, permits & workload">
-          <div class="cc-row cc-r-1"><div class="cc-panel" id="ccDriving"></div></div>
-          <div class="cc-row cc-r-2">
-            <div class="cc-panel" id="ccPtw"></div>
-            <div class="cc-panel" id="ccDrvTrend"></div>
-          </div>
-          <div class="cc-row cc-r-2">
-            <div class="cc-panel" id="ccWl"></div>
-            <div class="cc-panel" id="ccMs"></div>
-          </div>
-          <div class="cc-row cc-r-1"><div class="cc-panel" id="ccExtras"></div></div>
-        </div>
-        </details>
       </section>
 
       <div class="report-grid">
@@ -3328,7 +3278,7 @@ function startSettingsData(){
 /* Batch 31: an old copy of the tracker left open (another tab / phone) must not overwrite newer settings.
    1) Every few minutes the page checks whether a newer version is on GitHub → banner "Refresh".
    2) Settings forms remember the version they were opened on; if someone saved in between, the save is refused. */
-const APP_BUILD='b162';
+const APP_BUILD='b164';
 let appOutdated=false;
 // Batch 36: light version check — a tiny HEAD request (file fingerprint); the full page is downloaded only when it changed
 let _verTag=null, _verLast=0;
@@ -20687,7 +20637,41 @@ let ccDeltaWord='last month';
 function ccKpiCard(k){ return `<div class="cc-kpi ${k.st||''}" title="${esc(k.tip||'')}"><div class="cc-kpi-h"><span class="cc-kpi-i">${ic(k.icon)}</span><span class="cc-kpi-l">${esc(k.label)}</span></div>
   <div class="cc-kpi-v">${k.v}</div><div class="cc-kpi-s">${k.delta||''}<span>${esc(k.sub||'')}</span></div>${k.spark||''}</div>`; }
 let ccLastArgs=null;
-if(REG.obs){ const _o=REG.obs.onData; REG.obs.onData=()=>{ if(_o) _o(); if(ccLastArgs){ try{ renderCcAnalytics(ccLastArgs); }catch(e){} } }; }   // observations arrive after the dashboard was drawn
+if(REG.obs){ const _o=REG.obs.onData; REG.obs.onData=()=>{ if(_o) _o(); if(ccLastArgs){ try{ renderCcAnalytics(ccLastArgs); renderCcBottom(ccLastArgs); }catch(e){} } }; }   // observations arrive after the dashboard was drawn
+/* ---- Batch 163: bottom row of the Command Centre — leading indicators, leading vs lagging by month, incidents by severity, pyramid, ratio gauge ---- */
+const CCB={b:'#3b8eea', a:'#1fbf86', o:'#f0743e', y:'#f2b01e', m:'#e87ba4', v:'#7b68ee', r:'#e5484d'};
+function ccbAxisLines(ax, y, L, R){ let g=''; for(let t=0;t<=ax.max+1e-9;t+=ax.step) g+=`<line x1="${L}" x2="${R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${L-6}" y="${(y(t)+3).toFixed(1)}" text-anchor="end" class="cc-axis">${ccFmtTick(Math.round(t))}</text>`; return g; }
+function ccbLine(labels, series){ const W=420, H=190, L=34, R=W-10, T=12, B=H-22, mx=Math.max(1,...series.flatMap(s=>s.vals)), ax=ccAxis(mx,4), x=i=>L+i*(R-L)/Math.max(1,labels.length-1), y=v=>B-v/ax.max*(B-T);
+  let g=ccbAxisLines(ax, y, L, R)+labels.map((l,i)=>`<text x="${x(i).toFixed(1)}" y="${H-5}" text-anchor="middle" class="cc-axis">${esc(l)}</text>`).join('');
+  for(const s of series){ const pts=s.vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' '); if(s.fill) g+=`<polygon points="${L},${B} ${pts} ${R},${B}" fill="${s.c}" opacity=".15"/>`; g+=`<polyline points="${pts}" fill="none" stroke="${s.c}" stroke-width="2.2" stroke-linejoin="round" ${s.dash?`stroke-dasharray="${s.dash}"`:''}/><circle cx="${x(s.vals.length-1).toFixed(1)}" cy="${y(s.vals[s.vals.length-1]).toFixed(1)}" r="3.5" fill="${s.c}"/>`; }
+  return `<svg viewBox="0 0 ${W} ${H}" class="ccb-svg">${g}</svg>`; }
+function ccbBars(labels, sets){ const W=420, H=190, L=34, R=W-10, T=12, B=H-22, mx=Math.max(1,...sets.flatMap(s=>s.vals)), ax=ccAxis(mx,4), y=v=>B-v/ax.max*(B-T), n=labels.length, gw=(R-L)/n, bw=Math.min(20, gw*0.72/sets.length);
+  let g=ccbAxisLines(ax, y, L, R); labels.forEach((l,i)=>{ const cx=L+gw*i+gw/2; sets.forEach((s,j)=>{ const v=s.vals[i]||0, x0=cx-(bw*sets.length)/2+j*bw; g+=`<rect x="${x0.toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(0,B-y(v)).toFixed(1)}" rx="2" fill="${s.c}"><title>${esc(l)}: ${v}</title></rect>`; }); g+=`<text x="${cx.toFixed(1)}" y="${H-5}" text-anchor="middle" class="cc-axis">${esc(l)}</text>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" class="ccb-svg">${g}</svg>`; }
+function ccbDonut(items){ const tot=items.reduce((n,x)=>n+x.v,0), W=420, H=190, cx=96, cy=H/2, r=82, rr=52; let a=-Math.PI/2, g='';
+  if(!tot) g+=`<circle cx="${cx}" cy="${cy}" r="${(r+rr)/2}" fill="none" stroke="var(--line)" stroke-width="${r-rr}"/>`;
+  else for(const it of items){ if(!it.v) continue; const da=it.v/tot*Math.PI*2, a2=a+da, lg=da>Math.PI?1:0, p=(an,rd)=>`${(cx+rd*Math.cos(an)).toFixed(1)},${(cy+rd*Math.sin(an)).toFixed(1)}`;
+    g+= da>=Math.PI*2-1e-6 ? `<circle cx="${cx}" cy="${cy}" r="${(r+rr)/2}" fill="none" stroke="${it.c}" stroke-width="${r-rr}"/>` : `<path d="M${p(a,r)} A${r},${r} 0 ${lg} 1 ${p(a2,r)} L${p(a2,rr)} A${rr},${rr} 0 ${lg} 0 ${p(a,rr)} Z" fill="${it.c}" stroke="var(--surface)" stroke-width="2"/>`; a=a2; }
+  g+=`<text x="${cx}" y="${cy+4}" text-anchor="middle" class="ccb-big">${tot}</text><text x="${cx}" y="${cy+22}" text-anchor="middle" class="cc-axis">incidents</text>`;
+  g+=items.map((it,i)=>`<rect x="200" y="${22+i*26}" width="11" height="11" rx="2" fill="${it.c}"/><text x="218" y="${32+i*26}" class="ccb-lg">${esc(it.l)}</text><text x="408" y="${32+i*26}" text-anchor="end" class="ccb-lg ccb-n">${it.v}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" class="ccb-svg">${g}</svg>`; }
+function ccbGauge(val, color){ const W=420, H=170, cx=W/2, cy=H-18, r=128, rr=96, f=Math.max(0,Math.min(1,val/100)), a0=Math.PI, a1=Math.PI+f*Math.PI, p=(an,rd)=>`${(cx+rd*Math.cos(an)).toFixed(1)},${(cy+rd*Math.sin(an)).toFixed(1)}`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="ccb-svg"><path d="M${p(a0,r)} A${r},${r} 0 0 1 ${p(0,r)} L${p(0,rr)} A${rr},${rr} 0 0 0 ${p(a0,rr)} Z" fill="var(--line)"/>${f>0?`<path d="M${p(a0,r)} A${r},${r} 0 0 1 ${p(a1,r)} L${p(a1,rr)} A${rr},${rr} 0 0 0 ${p(a0,rr)} Z" fill="${color}"/>`:''}<text x="${cx-r+16}" y="${cy+14}" class="cc-axis" text-anchor="middle">0</text><text x="${cx+r-16}" y="${cy+14}" class="cc-axis" text-anchor="middle">100+</text></svg>`; }
+function renderCcBottom(o){ const {key, division, project, months, monthly}=o, rec=x=>x.lti+x.mti, inc=x=>x.lti+x.mti+x.fac+x.nearMiss+(x.vehicleIncident||0), lab=months.map(ccMonthLabel);
+  const lg=a=>`<div class="ccb-lgd">${a.map(([c,l])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')}</div>`;
+  const li=document.getElementById('ccLead'); if(li) li.innerHTML=`<div class="cc-title">Leading indicators <small>last 12 months</small></div>${lg([[CCB.b,'Near misses'],[CCB.a,'Observations (BBS)'],[CCB.o,'Injuries (FAC + recordable)']])}<div class="cc-chart">${ccbLine(lab, [{c:CCB.b, vals:monthly.map(x=>x.nearMiss)},{c:CCB.a, vals:monthly.map(x=>x.hseObservation||0), dash:'6 3', fill:true},{c:CCB.o, vals:monthly.map(x=>rec(x)+x.fac), dash:'2 3'}])}</div>`;
+  const l6=monthly.slice(-6), ll=document.getElementById('ccLeadLag'); if(ll) ll.innerHTML=`<div class="cc-title">Leading vs lagging by month <small>last 6 months</small></div>${lg([[CCB.b,'Proactive activities'],[CCB.o,'Incidents & near misses']])}<div class="cc-chart">${ccbBars(lab.slice(-6), [{c:CCB.b, vals:l6.map(x=>x.proactiveTotal)},{c:CCB.o, vals:l6.map(inc)}])}</div>`;
+  // incidents by severity — the period in view (incident register)
+  let from, to; if(key.length===4){ from=key+'-01-01'; to=key+'-12-31'; } else { from=key+'-01'; to=key+'-31'; }
+  const inSc=pid=>{ if(project!=='all') return project==='none'?!pid:pid===project; if(division==='all') return true; const s=pid&&siteEquipmentList.find(x=>x.id===pid); return (s?(s.division||'Civil'):'Office staff')===division; };
+  const I=activeIncidents().filter(i=>{ const d=String(i.date||'').slice(0,10); return d>=from && d<=to && inSc(i.projectId); }), c=k=>I.filter(i=>(i.injuryClass||'')===k).length, noInj=i=>/^Not applicable|^$/.test(i.injuryClass||'');
+  const sev=[{l:'First aid', v:c('First aid case (FAC)'), c:CCB.a},{l:'Medical treatment', v:c('Medical treatment case (MTC)'), c:CCB.y},{l:'Restricted work', v:c('Restricted work case (RWC)'), c:CCB.m},{l:'Lost time / fatality', v:c('Lost time injury (LTI)')+c('Fatality'), c:CCB.r},{l:'Vehicle / property', v:I.filter(i=>noInj(i) && /vehicle|property|damage|rta/i.test(i.type||'')).length, c:CCB.v},{l:'Near miss / other', v:I.filter(i=>noInj(i) && !/vehicle|property|damage|rta/i.test(i.type||'')).length, c:CCB.b}];
+  const sv=document.getElementById('ccSev'); if(sv) sv.innerHTML=`<div class="cc-title">Incidents by severity <small>${esc(periodLabel(key))}</small></div><div class="cc-chart">${ccbDonut(sev)}</div>`;
+  // leading : lagging gauge (12 months)
+  const sum=k=>monthly.reduce((n,x)=>n+(Number(x[k])||0),0), lead=sum('proactiveTotal'), lag=sum('lti')+sum('mti')+sum('fac')+sum('nearMiss'), ratio=lag?Math.round(lead/lag):lead, mh=sum('manHours'), per10k=n=>mh?(n*10000/mh).toFixed(1):'—';
+  const ra=document.getElementById('ccRatio'); if(ra) ra.innerHTML=`<div class="cc-title">Leading / lagging ratio <small>last 12 months</small></div><div class="ccb-gauge">${ccbGauge(Math.min(ratio,100), ratio>=20?CCB.a:ratio>=5?CCB.y:CCB.r)}<div class="ccb-gv">${lag?ratio.toLocaleString('en-GB')+' : 1':lead.toLocaleString('en-GB')+' : 0'}</div><div class="ccb-gs">proactive activities for every incident / near miss</div></div>
+    <div class="cc-ratio-g ccb-rg"><div><b>${lead.toLocaleString('en-GB')}</b><span>proactive activities</span></div><div><b>${lag}</b><span>incidents & near misses</span></div><div><b>${per10k(sum('tbt'))}</b><span>TBTs per 10,000 h</span></div><div><b>${per10k(sum('hseObservation'))}</b><span>observations per 10,000 h</span></div></div>`; }
+
 function renderCcAnalytics(o){ ccLastArgs=o; const {key, division, project, months, monthly, m, prev, streak}=o, yr=key.length===4;
   ccDeltaWord=yr?'last year':'last month';
   const rate=(n,h)=>h?n*1e6/h:null, f2=v=>v===null?'—':v.toFixed(2);
@@ -20724,185 +20708,20 @@ function renderCcAnalytics(o){ ccLastArgs=o; const {key, division, project, mont
     dv.innerHTML=`<div class="cc-title">Division comparison <small>${esc(periodLabel(key))}</small></div><div class="table-wrap cc-divt-w"><table class="cc-divt"><thead><tr><th>Division</th><th>Man-hours</th><th>Workers</th><th>Recordable</th><th>FAC · NM</th><th>TBTs</th><th>Observations</th><th>Training</th><th>Medical</th></tr></thead><tbody>
       ${rows.map(r=>`<tr class="${division===r.d?'on':''}"><td><strong>${esc(divLabel(r.d))}</strong></td><td><div class="cc-divbar"><i style="width:${(r.x.manHours/mxh*100).toFixed(1)}%"></i><span>${Math.round(r.x.manHours).toLocaleString('en-GB')}</span></div></td><td>${r.ws}</td><td>${r.x.lti+r.x.mti?`<b class="t-danger">${r.x.lti+r.x.mti}</b>`:'0'}</td><td>${r.x.fac} · ${r.x.nearMiss}</td><td>${r.x.tbt}</td><td>${r.x.hseObservation||0}</td><td>${pc(r.tc)}</td><td>${pc(r.med)}</td></tr>`).join('')||'<tr><td colspan="9" class="wsub">No data yet.</td></tr>'}</tbody></table></div>`; }
   { const s=document.getElementById('ccToolScope'), sc=document.getElementById('ccScope'); if(s && sc) s.textContent=sc.textContent; }
-  if(ccPres.on) ccPresApply(true);
-  if(typeof ld!=='undefined') ldRender();
+  if(ccPres.on) ccPresScope();
 }
-/* =============================== Batch 162: LIVE dashboard (Power BI style) — one dense screen, real tracker data, full screen.
-   Opens from the Command Centre "⛶ Live dashboard" button. Flat dark navy look (only inside this view). Updates by itself every 10 s
-   (the tracker data is already live from Firebase) and whenever an observation / entry arrives. Esc or ✕ closes it. =============================== */
-const LD_C={b:'#2a78d6', o:'#eb6834', a:'#1baf7a', y:'#eda100', m:'#e87ba4', v:'#6250d6', r:'#e34948', g:'#8b97ab'};
-const ld={open:false, div:'all', per:'ytd', timer:null, fs:false};
-const LD_DIVS=[['all','All'],['Civil','Civil'],['Scaffolding','Scaffolding'],['Rental','Logistics & Rental'],['Office staff','Office']];
-const LD_PERS=[['month','This month'],['ytd','Year to date'],['12m','Last 12 months']];
-function ldMonths(){ const t=localToday().slice(0,7), y=t.slice(0,4); if(ld.per==='month') return [t]; if(ld.per==='12m') return ccMonthKeys(t, 12); const out=[]; for(let k=y+'-01'; k<=t; k=monthAdd(k,1)) out.push(k); return out; }
-function ldMetrics(months, div){ return computeReportMetrics(months.flatMap(k=>reportEntriesFor(div||ld.div, k, 'all'))); }
-function ldDivOfPid(pid){ const s=pid&&siteEquipmentList.find(x=>x.id===pid); return s?(s.division||'Civil'):'Office staff'; }
-const ldIn=(pid, divField)=>ld.div==='all' || (divField||ldDivOfPid(pid))===ld.div;
-const ldF=n=>Math.round(n).toLocaleString('en-GB');
-/* --- small SVG charts --- */
-function ldAxis(max){ const s=ccAxis(Math.max(max,1),4); return s; }
-function ldLine(labels, series, H){ const W=420, L=30, R=W-8, T=10, B=H-18, mx=Math.max(1,...series.flatMap(s=>s.vals)), ax=ldAxis(mx), x=i=>L+i*(R-L)/Math.max(1,labels.length-1), y=v=>B-v/ax.max*(B-T);
-  let g=''; for(let t=0;t<=ax.max+1e-9;t+=ax.step) g+=`<line x1="${L}" x2="${R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="#243046"/><text x="${L-5}" y="${(y(t)+3).toFixed(1)}" text-anchor="end">${ccFmtTick(Math.round(t))}</text>`;
-  g+=labels.map((l,i)=>`<text x="${x(i).toFixed(1)}" y="${H-4}" text-anchor="middle">${esc(l)}</text>`).join('');
-  for(const s of series){ const pts=s.vals.map((v,i)=>`${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' '); if(s.fill) g+=`<polygon points="${L},${B} ${pts} ${R},${B}" fill="${s.color}" opacity=".14"/>`; g+=`<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" ${s.dash?`stroke-dasharray="${s.dash}"`:''}/>`+s.vals.map((v,i)=>i===s.vals.length-1?`<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3" fill="${s.color}"/>`:'').join(''); }
-  return `<svg class="ld-svg" viewBox="0 0 ${W} ${H}">${g}</svg>`; }
-function ldBars(labels, sets, H, o){ o=o||{}; const W=420, L=o.hz?110:30, R=W-10, T=10, B=H-18, mx=Math.max(1,...sets.flatMap(s=>s.vals)), ax=ldAxis(mx); let g='';
-  if(o.hz){ const n=labels.length, bh=Math.min(16,(H-14)/n*0.62), step=(H-14)/n, xv=v=>L+v/ax.max*(R-L-24);
-    labels.forEach((l,i)=>{ const v=sets[0].vals[i], cy=8+i*step+step/2; g+=`<text x="${L-6}" y="${(cy+3).toFixed(1)}" text-anchor="end">${esc(String(l).slice(0,18))}</text><rect x="${L}" y="${(cy-bh/2).toFixed(1)}" width="${Math.max(2,xv(v)-L).toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${(sets[0].colors&&sets[0].colors[i])||sets[0].color}"/><text x="${(xv(v)+5).toFixed(1)}" y="${(cy+3).toFixed(1)}" class="v">${v}</text>`; });
-    return `<svg class="ld-svg" viewBox="0 0 ${W} ${H}">${g}</svg>`; }
-  const y=v=>B-v/ax.max*(B-T), n=labels.length, gw=(R-L)/n, bw=Math.min(18, gw*0.7/sets.length);
-  for(let t=0;t<=ax.max+1e-9;t+=ax.step) g+=`<line x1="${L}" x2="${R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="#243046"/><text x="${L-5}" y="${(y(t)+3).toFixed(1)}" text-anchor="end">${ccFmtTick(Math.round(t))}</text>`;
-  labels.forEach((l,i)=>{ const cx=L+gw*i+gw/2; sets.forEach((s,j)=>{ const v=s.vals[i]||0, x0=cx-(bw*sets.length)/2+j*bw; g+=`<rect x="${x0.toFixed(1)}" y="${y(v).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${Math.max(0,B-y(v)).toFixed(1)}" rx="2" fill="${(s.colors&&s.colors[i])||s.color}"><title>${esc(l)}: ${v}</title></rect>`; }); g+=`<text x="${cx.toFixed(1)}" y="${H-4}" text-anchor="middle">${esc(String(l).slice(0,12))}</text>`; });
-  return `<svg class="ld-svg" viewBox="0 0 ${W} ${H}">${g}</svg>`; }
-function ldDonut(items, H){ const tot=items.reduce((n,x)=>n+x.v,0), W=420, cx=H/2+6, cy=H/2, r=H/2-8, rr=r*0.62; let a=-Math.PI/2, g='';
-  if(!tot) g+=`<circle cx="${cx}" cy="${cy}" r="${(r+rr)/2}" fill="none" stroke="#243046" stroke-width="${r-rr}"/>`;
-  else for(const it of items){ if(!it.v) continue; const da=it.v/tot*Math.PI*2, a2=a+da, lg=da>Math.PI?1:0, p=(ang,rad)=>`${(cx+rad*Math.cos(ang)).toFixed(1)},${(cy+rad*Math.sin(ang)).toFixed(1)}`;
-    g+= da>=Math.PI*2-1e-6 ? `<circle cx="${cx}" cy="${cy}" r="${(r+rr)/2}" fill="none" stroke="${it.c}" stroke-width="${r-rr}"/>` : `<path d="M${p(a,r)} A${r},${r} 0 ${lg} 1 ${p(a2,r)} L${p(a2,rr)} A${rr},${rr} 0 ${lg} 0 ${p(a,rr)} Z" fill="${it.c}" stroke="#17202f" stroke-width="2"/>`; a=a2; }
-  g+=`<text x="${cx}" y="${cy+2}" text-anchor="middle" class="big">${tot}</text><text x="${cx}" y="${cy+16}" text-anchor="middle">total</text>`;
-  g+=items.map((it,i)=>`<rect x="${H+22}" y="${14+i*19}" width="9" height="9" rx="2" fill="${it.c}"/><text x="${H+36}" y="${22+i*19}" class="lg">${esc(it.l)} — ${it.v}</text>`).join('');
-  return `<svg class="ld-svg" viewBox="0 0 ${W} ${H}">${g}</svg>`; }
-function ldGauge(val, max, color, H){ const W=420, cx=W/2, cy=H-14, r=Math.min(H-24, 110), rr=r*0.72, f=Math.max(0,Math.min(1,val/max)), a0=Math.PI, a1=Math.PI+f*Math.PI, p=(ang,rad)=>`${(cx+rad*Math.cos(ang)).toFixed(1)},${(cy+rad*Math.sin(ang)).toFixed(1)}`;
-  return `<svg class="ld-svg" viewBox="0 0 ${W} ${H}"><path d="M${p(a0,r)} A${r},${r} 0 0 1 ${p(0,r)} L${p(0,rr)} A${rr},${rr} 0 0 0 ${p(a0,rr)} Z" fill="#243046"/>${f>0?`<path d="M${p(a0,r)} A${r},${r} 0 0 1 ${p(a1,r)} L${p(a1,rr)} A${rr},${rr} 0 0 0 ${p(a0,rr)} Z" fill="${color}"/>`:''}</svg>`; }
-function ldSpark(vals, color){ const w=90, h=34; if(vals.length<2) return `<svg width="${w}" height="${h}"></svg>`; const mn=Math.min(...vals), mx=Math.max(...vals), sp=(mx-mn)||1;
-  return `<svg width="${w}" height="${h}" class="ld-spk"><polyline points="${vals.map((v,i)=>(i/(vals.length-1)*w).toFixed(1)+','+(h-3-(v-mn)/sp*(h-6)).toFixed(1)).join(' ')}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round"/></svg>`; }
-/* --- the data --- */
-function ldData(){ const t=localToday(), M=ldMonths(), m=ldMetrics(M), m12K=ccMonthKeys(t.slice(0,7),12), m12=m12K.map(k=>computeReportMetrics(reportEntriesFor(ld.div, k, 'all')));
-  const prevM=ld.per==='month'?[monthAdd(t.slice(0,7),-1)]:ld.per==='ytd'?(()=>{ const y=String(Number(t.slice(0,4))-1), out=[]; for(let k=y+'-01'; k<=y+t.slice(4,7); k=monthAdd(k,1)) out.push(k); return out; })():ccMonthKeys(monthAdd(t.slice(0,7),-12),12), pm=ldMetrics(prevM);
-  const streak=ccLtiStreak(ld.div, 'all');
-  const inScopeAct=a=>{ if(!a.projectId) return ld.div==='all'; return ldIn(a.projectId); };
-  const acts=collectAllActions().filter(inScopeAct), open=acts.filter(a=>(a.status||'Open')!=='Closed'), od=open.filter(a=>complaintOverdueDays(a));
-  return {t, M, m, pm, m12K, m12, streak, acts, open, od}; }
-function ldDelta(cur, prev, goodUp, word){ if(!prev && !cur) return `<span class="ld-mut">no change</span>`; if(!prev) return `<span class="${goodUp?'up':'dn'}">▲ up from 0 ${word}</span>`; const pc=Math.round((cur-prev)/prev*100); if(!pc) return `<span class="ld-mut">= ${word}</span>`;
-  return `<span class="${(pc>0)===goodUp?'up':'dn'}">${pc>0?'+':''}${pc}% vs ${word}</span>`; }
-function ldRender(){ const el=ld.open?document.getElementById('liveDash'):document.getElementById('ldEmbed'); if(!el || !auth.currentUser) return; if(!ld.open){ const sec=document.getElementById('reportSection'); if(!sec || sec.hidden) return; } const D=ldData(), {m, pm, m12, m12K}=D, word=ld.per==='month'?'last month':ld.per==='ytd'?'last year':'prior 12 m';
-  const rate=(n,h)=>h?n*1e6/h:0, rec=x=>x.lti+x.mti, inc=x=>x.lti+x.mti+x.fac+x.nearMiss+(x.vehicleIncident||0);
-  const K=[
-    ['Near misses reported', m.nearMiss, LD_C.b, ldF(m.nearMiss), ldDelta(m.nearMiss, pm.nearMiss, true, word), m12.map(x=>x.nearMiss)],
-    ['BBS observations', m.hseObservation||0, LD_C.a, ldF(m.hseObservation||0), ldDelta(m.hseObservation||0, pm.hseObservation||0, true, word), m12.map(x=>x.hseObservation||0)],
-    ['Recordable incidents', rec(m), LD_C.o, String(rec(m)), ldDelta(rec(m), rec(pm), false, word), m12.map(rec)],
-    ['LTIF per million hrs', 0, LD_C.a, rate(m.lti, m.manHours).toFixed(2), `<span class="ld-mut">${m.lti} LTI · ${ldF(m.manHours)} h</span>`, m12.map(x=>rate(x.lti, x.manHours))],
-    ['TRIR per million hrs', 0, LD_C.y, rate(rec(m), m.manHours).toFixed(2), `<span class="ld-mut">LTI + RWC + MTC</span>`, m12.map(x=>rate(rec(x), x.manHours))],
-    ['Safe man-hours', 0, LD_C.b, D.streak?ldF(D.streak.hours):'—', `<span class="up">${D.streak?D.streak.days.toLocaleString('en-GB')+' days without LTI':''}</span>`, m12.map(x=>x.manHours)],
-    ['Toolbox talks', m.tbt, LD_C.a, ldF(m.tbt), ldDelta(m.tbt, pm.tbt, true, word)+` <span class="ld-mut">· ${ldF(m.tbtAttendees)} attendances</span>`, m12.map(x=>x.tbt)],
-    ['Open actions', D.open.length, LD_C.r, String(D.open.length), D.od.length?`<span class="dn">${D.od.length} overdue</span>`:'<span class="up">none overdue</span>', null],
-  ];
-  // leading indicators (12 months): near misses, observations, incidents
-  const mlab=m12K.map(ccMonthLabel);
-  const lead=ldLine(mlab, [{color:LD_C.b, vals:m12.map(x=>x.nearMiss)},{color:LD_C.a, vals:m12.map(x=>x.hseObservation||0), dash:'5 3', fill:true},{color:LD_C.o, vals:m12.map(x=>rec(x)+x.fac), dash:'2 3'}], 170);
-  const l6=m12.slice(-6), ll=ldBars(mlab.slice(-6), [{color:LD_C.b, vals:l6.map(x=>x.proactiveTotal)},{color:LD_C.o, vals:l6.map(inc)}], 170);
-  // incidents by severity (period, incident register)
-  const from=D.M[0]+'-01', to=D.M[D.M.length-1]+'-31', inPer=d=>{ d=String(d||'').slice(0,10); return d>=from && d<=to; };
-  const I=activeIncidents().filter(i=>inPer(i.date) && ldIn(i.projectId)), ic=k=>I.filter(i=>(i.injuryClass||'')===k).length;
-  const sev=[{l:'First aid', v:ic('First aid case (FAC)'), c:LD_C.a},{l:'Medical treatment', v:ic('Medical treatment case (MTC)'), c:LD_C.y},{l:'Restricted work', v:ic('Restricted work case (RWC)'), c:LD_C.m},{l:'Lost time', v:ic('Lost time injury (LTI)')+ic('Fatality'), c:LD_C.r},{l:'Vehicle / property', v:I.filter(i=>/vehicle|property|damage/i.test(i.type||'') && /^Not applicable|^$/.test(i.injuryClass||'')).length, c:LD_C.v},{l:'Near miss / other', v:I.filter(i=>/^Not applicable|^$/.test(i.injuryClass||'') && !/vehicle|property|damage/i.test(i.type||'')).length, c:LD_C.b}];
-  // TBTs by division + per week
-  const dvs=DIVISIONS.filter(d=>d!=='Office staff'), tbtD=dvs.map(d=>ldMetrics(D.M, d).tbt), tbtCol=dvs.map(d=>d===ld.div?LD_C.o:LD_C.b);
-  const wk=[], today=new Date(D.t+'T00:00:00'); for(let i=7;i>=0;i--){ const e=new Date(today); e.setDate(e.getDate()-i*7); const s=new Date(e); s.setDate(s.getDate()-6); wk.push({s:s.toISOString().slice(0,10), e:e.toISOString().slice(0,10), n:0, l:`${String(s.getDate()).padStart(2,'0')}/${String(s.getMonth()+1).padStart(2,'0')}`}); }
-  for(const e of liveReportEntries()) if(e.category==='tbt' && (ld.div==='all' || e.division===ld.div)){ const d=String(e.date||'').slice(0,10); const w=wk.find(x=>d>=x.s && d<=x.e); if(w) w.n++; }
-  // what is reported most (observation categories) + heatmap weekday × shift
-  const O=REG.obs?regActive('obs').filter(r=>inPer(r.date) && ldIn(r.projectId)):[], oc={}; for(const r of O){ const c=r.category||'Other'; oc[c]=(oc[c]||0)+1; }
-  const otop=Object.entries(oc).sort((a,b)=>b[1]-a[1]).slice(0,6);
-  const HM={Day:[0,0,0,0,0,0,0], Night:[0,0,0,0,0,0,0], 'No time':[0,0,0,0,0,0,0]}, put=(d,t)=>{ if(!/^\d{4}-\d{2}-\d{2}/.test(String(d||''))) return; const wd=(new Date(String(d).slice(0,10)+'T00:00:00').getDay()+6)%7, h=/^\d{1,2}:/.test(String(t||''))?Number(String(t).split(':')[0]):null; HM[h===null?'No time':(h>=6&&h<18?'Day':'Night')][wd]++; };
-  for(const r of O) if(r.obsType!=='Positive') put(r.date, r.time); for(const i of I) put(i.date, i.time);
-  const hmMax=Math.max(1,...Object.values(HM).flat());
-  // proactive system meters
-  const pct=(a,b)=>b?Math.round(a*100/b):null, sws=activeWorkers().filter(w=>(w.status||'active')==='active' && workerInScope(w, ld.div, 'all'));
-  const S=(typeof inspItemsDue==='function'?inspItemsDue().map(r=>inspState(r)).filter(Boolean):[]), tc=trainingComplianceFor(sws, 'opal'), md=sws.filter(medRequired), gaps=typeof ppeKitGaps==='function'?ppeKitGaps():null, gw=gaps?gaps.filter(g=>sws.some(w=>w.id===(g.w&&g.w.id))):[];
-  const cl=D.acts.filter(a=>a.status==='Closed' && a.targetDate), clOk=cl.filter(a=>!a.closedDate || a.closedDate<=a.targetDate).length, ps=audProgStats(D.t.slice(0,4));
-  const ptwL=REG.ptw?regActive('ptw').filter(r=>ldIn(r.projectId)):[], ptwDone=ptwL.filter(r=>ptwStatus(r)==='Closed'), ptwExp=ptwL.filter(r=>ptwStatus(r)==='Expired').length;
-  const mets=[['Inspections in date', pct(S.filter(s=>s.st==='ok'||s.st==='due').length, S.length)],['Training compliance (PDO)', tc.need?tc.pct:null],['Medical fitness valid', pct(md.filter(w=>['valid','expiring'].includes(medicalStatus(w).status)).length, md.length)],['PPE basic kit complete', gaps?pct(gw.filter(g=>!g.miss.length).length, gw.length):null],['Actions closed on time', pct(clOk, cl.length)],['Permits closed (not expired)', pct(ptwDone.length, ptwDone.length+ptwExp)],['Internal audit programme', ps.pct]];
-  // pyramid
-  const pyr=[['Fatality', 0, LD_C.r],['Lost time', m.lti, LD_C.o],['Medical treatment', m.mti, LD_C.y],['First aid', m.fac, LD_C.v],['Near miss', m.nearMiss, LD_C.b],['Observations', m.hseObservation||0, LD_C.a]];
-  pyr[0][1]=I.filter(i=>i.injuryClass==='Fatality').length;
-  const lag=m.lti+m.mti+m.fac+m.nearMiss, ratio=lag?Math.round(m.proactiveTotal/lag):m.proactiveTotal;
-  // IVMS / DFMS / LSR — top drivers, 3 months
-  const m3=ccMonthKeys(D.t.slice(0,7),3), drv={}; for(const e of liveReportEntries()) if(['ivms','dfms','lsr'].includes(e.category) && m3.includes(String(e.date||'').slice(0,7)) && (ld.div==='all'||e.division===ld.div)){ const k=e.driverId||('n:'+(e.driverName||e.vehicleNumber||'Unknown')); drv[k]=(drv[k]||0)+driveEvents(e)*(e.category==='lsr'?3:1); }
-  const dtop=Object.entries(drv).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>{ const w=k.startsWith('n:')?null:workers.find(x=>x.id===k); return [w?(w.fullName||'—').split(' ').slice(0,2).join(' '):k.slice(2), v]; });
-  // actions table, PTW table, feed
-  const at=D.open.slice().sort((a,b)=>(complaintOverdueDays(b)?1:0)-(complaintOverdueDays(a)?1:0) || String(a.targetDate||'9').localeCompare(String(b.targetDate||'9'))).slice(0,7);
-  const ptT={}; for(const r of ptwL){ const k=r.ptwType||'Cold work'; if(!ptT[k]) ptT[k]={live:0, month:0}; if(['Live','Awaiting holder','Suspended'].includes(ptwStatus(r))) ptT[k].live++; if(String(r.date||r.createdAt||'').slice(0,7)===D.t.slice(0,7)) ptT[k].month++; }
-  const feed=ldFeed().slice(0,9);
-  const card=(cls, title, sub, body)=>`<div class="ld-card ${cls}"><h3>${esc(title)}${sub?` <span>${esc(sub)}</span>`:''}</h3>${body}</div>`;
-  const lg=a=>`<div class="ld-lg">${a.map(([c,l])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')}</div>`;
-  const perTxt=LD_PERS.find(p=>p[0]===ld.per)[1];
-  el.innerHTML=`<div class="ld-top"><img src="logo.png" alt="" class="ld-logo"><h1>HSE Performance Command Centre</h1><span class="ld-live"><span class="ld-dot"></span>LIVE</span><small id="ldClock"></small><small>${esc(perTxt)} · data from the tracker, refreshed every 10 s</small>
-      <div class="ld-chips">${LD_PERS.map(([k,l])=>`<span class="ld-chip ${ld.per===k?'on':''}" data-ldper="${k}">${esc(l)}</span>`).join('')}</div>
-      <div class="ld-chips">${LD_DIVS.map(([k,l])=>`<span class="ld-chip ${ld.div===k?'on':''}" data-lddiv="${esc(k)}">${esc(l)}</span>`).join('')}</div>${ld.open?`<button type="button" class="ld-x" data-ldclose="1" title="Close (Esc)">✕</button>`:`<button type="button" class="ld-fs" id="ccLiveBtn" title="Full screen for the team / TV — Esc to close">⛶ Full screen</button>`}</div>
-    <div class="ld-grid">${K.map(k=>`<div class="ld-card ld-kpi"><div class="ld-kt"><div><div class="l">${esc(k[0])}</div><div class="v">${k[3]}</div><div class="d">${k[4]}</div></div>${k[5]?ldSpark(k[5], k[2]):''}</div></div>`).join('')}</div>
-    <div class="ld-grid">
-      ${card('s5','Leading indicators','last 12 months', lg([[LD_C.b,'Near misses'],[LD_C.a,'Observations (BBS)'],[LD_C.o,'Injuries (FAC + recordable)']])+`<div class="ld-ch">${lead}</div>`)}
-      ${card('s4','Leading vs lagging by month','last 6 months', lg([[LD_C.b,'Proactive activities'],[LD_C.o,'Incidents & near misses']])+`<div class="ld-ch">${ll}</div>`)}
-      ${card('s3','Incidents by severity', perTxt, `<div class="ld-ch">${ldDonut(sev, 170)}</div>`)}
-    </div>
-    <div class="ld-grid">
-      ${card('s3','Toolbox talks by division', perTxt, `<div class="ld-ch s">${ldBars(dvs.map(divShort), [{color:LD_C.b, colors:tbtCol, vals:tbtD}], 140)}</div>`)}
-      ${card('s3','Toolbox talks per week','last 8 weeks', `<div class="ld-ch s">${ldLine(wk.map(w=>w.l), [{color:LD_C.v, vals:wk.map(w=>w.n), fill:true}], 140)}</div>`)}
-      ${card('s3','What the crews report', 'observation categories', otop.length?`<div class="ld-ch s">${ldBars(otop.map(x=>x[0]), [{color:LD_C.m, vals:otop.map(x=>x[1])}], 140, {hz:true})}</div>`:'<p class="ld-empty">No observations in this period.</p>')}
-      ${card('s3','Events heatmap','unsafe observations + incidents · day × shift', `<div class="ld-hm"><div></div>${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div>${d}</div>`).join('')}${Object.entries(HM).map(([k,v])=>`<div class="hk">${k}</div>${v.map(n=>`<div style="background:rgba(235,104,52,${(n?0.15+n/hmMax*0.8:0.06).toFixed(2)})">${n||''}</div>`).join('')}`).join('')}</div>`)}
-    </div>
-    <div class="ld-grid">
-      ${card('s3','Proactive system','% in date / on time', mets.map(([l,v])=>`<div class="ld-m"><div class="r"><span>${esc(l)}</span><b>${v===null?'—':v+'%'}</b></div><div class="bar"><i style="width:${v||0}%;background:${v===null?'#243046':v>=90?LD_C.a:v>=75?LD_C.y:LD_C.r}"></i></div></div>`).join(''))}
-      ${card('s3','Safety pyramid', perTxt, `<div class="ld-pyr">${pyr.map((r,i)=>`<div style="width:${30+i*13}%;background:${r[2]}">${esc(r[0])}: ${ldF(r[1])}</div>`).join('')}</div>`)}
-      ${card('s3','Leading / lagging ratio', perTxt, `<div class="ld-ch s">${ldGauge(Math.min(ratio,100), 100, ratio>=20?LD_C.a:ratio>=5?LD_C.y:LD_C.r, 140)}</div><div class="ld-gv">${lag?ratio+' : 1':ldF(m.proactiveTotal)+' : 0'}</div><div class="ld-gs">proactive activities per incident / near miss</div>`)}
-      ${card('s3','Driving risk — top drivers','IVMS + DFMS + LSR×3 · 3 months', dtop.length?`<div class="ld-ch s">${ldBars(dtop.map(x=>x[0]), [{color:LD_C.y, colors:dtop.map(x=>x[1]>=6?LD_C.r:x[1]>=3?LD_C.y:LD_C.a), vals:dtop.map(x=>x[1])}], 140, {hz:true})}</div>`:'<p class="ld-empty">No IVMS / DFMS / LSR events in the last 3 months.</p>')}
-    </div>
-    <div class="ld-grid">
-      ${card('s4','Corrective action tracker', `${D.open.length} open · ${D.od.length} overdue`, `<table class="ld-t"><thead><tr><th>Action</th><th>Owner</th><th>Due</th><th>Status</th></tr></thead><tbody>${at.map(a=>{ const o=complaintOverdueDays(a); return `<tr><td>${esc(String(a.text||'').slice(0,46))}</td><td>${esc(String(a.owner||'—').slice(0,14))}</td><td>${esc(a.targetDate?isoToDmy(a.targetDate).slice(0,5):'—')}</td><td><span class="ld-tag ${o?'od':'op'}">${o?'Overdue':'Open'}</span></td></tr>`; }).join('')||'<tr><td colspan="4" class="ld-mut">Nothing open.</td></tr>'}</tbody></table>`)}
-      ${card('s4','Permit to work','live now · this month', `<table class="ld-t"><thead><tr><th>Permit type</th><th>Live now</th><th>This month</th></tr></thead><tbody>${Object.entries(ptT).sort((a,b)=>b[1].live-a[1].live || b[1].month-a[1].month).slice(0,7).map(([k,v])=>`<tr><td>${esc(k)}</td><td><b>${v.live}</b></td><td>${v.month}</td></tr>`).join('')||'<tr><td colspan="3" class="ld-mut">No permits recorded.</td></tr>'}</tbody></table>`)}
-      ${card('s4','Live event feed','latest records in the tracker', `<div class="ld-feed">${feed.map(f=>`<div class="ld-ev"><span class="ld-mut">${esc(f.when)}</span><span style="color:${f.c}">●</span><span>${f.dv?`<b>${esc(f.dv)}</b> `:''}${esc(f.t)}</span></div>`).join('')||'<p class="ld-empty">Nothing yet.</p>'}</div>`)}
-    </div>
-    <div class="ld-note">Burhan Oil &amp; Trade Services · HSE tracker · figures follow the division and period chosen above · ${esc(isoToDmy(D.t))}</div>`;
-  ldClock(); }
-function ldFeed(){ const out=[], ts=x=>String(x.updatedAt||x.createdAt||'').slice(0,19), push=(t0, txt, c, dv)=>{ if(t0) out.push({t0, t:txt, c, dv}); };
-  const lab=k=>(REPORT_CATEGORIES[k]&&REPORT_CATEGORIES[k].label)||k;
-  for(const e of liveReportEntries()) if(!/^auto_/.test(e.id||'') && e.category!=='manHours' && (ld.div==='all'||e.division===ld.div)) push(ts(e), `${lab(e.category)}${e.topic?': '+e.topic:e.type?': '+e.type:e.description?': '+String(e.description).slice(0,50):''}`, ['nearMiss','fac','mti','lti','vehicleIncident','ivms','dfms','lsr'].includes(e.category)?LD_C.o:LD_C.a, divShort(e.division||''));
-  if(REG.obs) for(const r of regActive('obs')) if(ldIn(r.projectId)) push(ts(r), `Observation (${r.obsType||''}): ${String(r.description||r.category||'').slice(0,50)}`, r.obsType==='Positive'?LD_C.a:LD_C.y, divShort(ldDivOfPid(r.projectId)));
-  for(const i of activeIncidents()) if(ldIn(i.projectId)) push(ts(i), `Incident ${i.incNo||''}: ${i.type||''}`, LD_C.r, divShort(ldDivOfPid(i.projectId)));
-  if(REG.insp) for(const r of regActive('insp')) if(ldIn(r.projectId)) push(ts(r), `Inspection ${r.inspNo||''}: ${String(r.subject||r.templateName||'').slice(0,40)}`, LD_C.b, divShort(ldDivOfPid(r.projectId)));
-  return out.sort((a,b)=>b.t0.localeCompare(a.t0)).map(x=>({...x, when:isoToDmy(isoToLocalDate(x.t0)).slice(0,5)+' '+(new Date(x.t0)).toLocaleTimeString('en-GB',{hour:'2-digit', minute:'2-digit'})})); }
-function ldClock(){ const c=document.getElementById('ldClock'); if(c) c.textContent=new Date().toLocaleString('en-GB',{weekday:'short', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit'}); }
-function ldOpen(){ let el=document.getElementById('liveDash'); if(!el){ el=document.createElement('div'); el.id='liveDash'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Live HSE dashboard'); document.body.appendChild(el); }
-  ld.open=true; el.className='ldx ld-full'; el.hidden=false; const em=document.getElementById('ldEmbed'); if(em) em.innerHTML=''; document.body.classList.add('ld-on'); ldRender();
-  try{ const d=document.documentElement, r=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):null; ld.fs=true; if(r && r.catch) r.catch(()=>{ ld.fs=false; }); }catch(e){ ld.fs=false; }
-  clearInterval(ld.timer); ld.timer=setInterval(()=>{ ldClock(); if(Date.now()%10000<1000) ldRender(); }, 1000); }
-function ldClose(){ if(!ld.open) return; ld.open=false; clearInterval(ld.timer); ld.timer=null; const el=document.getElementById('liveDash'); if(el){ el.hidden=true; el.innerHTML=''; } document.body.classList.remove('ld-on');
-  try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); }catch(e){} ldRender(); }
-document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('#ccLiveBtn,[data-ldclose],[data-lddiv],[data-ldper]'); if(!b) return;
-  if(b.id==='ccLiveBtn'){ ldOpen(); return; } if(b.dataset.ldclose){ ldClose(); return; }
-  if(b.dataset.lddiv){ ld.div=b.dataset.lddiv; ldRender(); return; } if(b.dataset.ldper){ ld.per=b.dataset.ldper; ldRender(); } });
-document.addEventListener('keydown', e=>{ if(ld.open && e.key==='Escape') ldClose(); });
-document.addEventListener('fullscreenchange', ()=>{ if(ld.open && ld.fs && !document.fullscreenElement) ldClose(); });
-
-/* ---- PRESENT mode ---- */
-const ccPres={on:false, page:0, play:true, all:false, timer:null, clock:null, fs:false};
-const CC_PAGE_SECS=30;
-function ccPages(){ return [...document.querySelectorAll('#commandCentre .cc-page')].filter(p=>[...p.querySelectorAll('.cc-panel, .cc-kpi')].some(x=>x.offsetParent!==null || x.innerHTML.trim())); }
+/* ---- PRESENT mode — the same Command Centre full screen, without the menu (Batch 161, simplified in 163) ---- */
+const ccPres={on:false, clock:null, fs:false};
 function ccPresClock(){ const c=document.getElementById('ccPhClock'); if(c) c.textContent=new Date().toLocaleString('en-GB',{weekday:'short', day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'}); }
-function ccPresApply(keep){ const P=[...document.querySelectorAll('#commandCentre .cc-page')]; if(!P.length) return; if(ccPres.page>=P.length) ccPres.page=0;
-  P.forEach((p,i)=>p.classList.toggle('on', i===ccPres.page)); document.body.classList.toggle('cc-paged', !ccPres.all);
-  const pg=document.getElementById('ccPhPage'), dots=document.getElementById('ccPhDots'), pb=document.getElementById('ccPlayBtn'), ab=document.getElementById('ccAllBtn'), sc=document.getElementById('ccPhScope'), s0=document.getElementById('ccScope');
-  if(pg) pg.textContent=ccPres.all?'All pages':P[ccPres.page].dataset.title||'';
-  if(dots) dots.innerHTML=ccPres.all?'':P.map((p,i)=>`<button type="button" class="cc-dot ${i===ccPres.page?'on':''}" data-ccdot="${i}" title="${esc(p.dataset.title||'')}"></button>`).join('');
-  if(pb){ pb.textContent=ccPres.play&&!ccPres.all?'⏸':'▶'; pb.title=ccPres.play?'Pause (pages stay)':'Play — change page every 30 s'; } if(ab) ab.classList.toggle('on', ccPres.all);
-  if(sc && s0) sc.textContent=`Burhan Oil & Trade Services · ${s0.textContent}`;
-  const bar=document.getElementById('ccPhBar'); if(bar && !keep){ bar.classList.remove('run'); void bar.offsetWidth; if(ccPres.play && !ccPres.all) bar.classList.add('run'); }
-  if(!keep){ const sec=document.getElementById('reportSection'); if(sec) sec.scrollTop=0; window.scrollTo(0,0); } }
-function ccPresTimer(){ clearInterval(ccPres.timer); ccPres.timer=null; if(ccPres.on && ccPres.play && !ccPres.all) ccPres.timer=setInterval(()=>ccPresGo(1), CC_PAGE_SECS*1000); }
-function ccPresGo(d){ const n=document.querySelectorAll('#commandCentre .cc-page').length; ccPres.page=(ccPres.page+d+n)%n; ccPresApply(); ccPresTimer(); }
+function ccPresScope(){ const sc=document.getElementById('ccPhScope'), s0=document.getElementById('ccScope'); if(sc && s0) sc.textContent=`Burhan Oil & Trade Services · ${s0.textContent}`; }
 function ccPresentOn(){ if(ccPres.on) return; const nav=document.querySelector('.sidenav-btn[data-section="report"]'); if(nav && document.getElementById('reportSection').hidden) nav.click();
-  ccPres.on=true; ccPres.page=0; ccPres.all=false; { const md=document.getElementById('ccMore'); if(md){ ccPres.moreWas=md.open; md.open=true; } } document.body.classList.add('cc-present'); document.getElementById('ccPhead').hidden=false;
+  ccPres.on=true; document.body.classList.add('cc-present'); document.getElementById('ccPhead').hidden=false;
   const el=document.documentElement; try{ const r=el.requestFullscreen?el.requestFullscreen({navigationUI:'hide'}):(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null); ccPres.fs=true; if(r && r.catch) r.catch(()=>{ ccPres.fs=false; }); }catch(e){ ccPres.fs=false; }
-  ccPresClock(); ccPres.clock=setInterval(ccPresClock, 20000); ccPresApply(); ccPresTimer(); }
-function ccPresentOff(){ if(!ccPres.on) return; ccPres.on=false; clearInterval(ccPres.timer); clearInterval(ccPres.clock); ccPres.timer=ccPres.clock=null;
-  document.body.classList.remove('cc-present','cc-paged'); document.getElementById('ccPhead').hidden=true; { const md=document.getElementById('ccMore'); if(md) md.open=!!ccPres.moreWas; } document.querySelectorAll('#commandCentre .cc-page').forEach(p=>p.classList.remove('on'));
+  ccPresScope(); ccPresClock(); ccPres.clock=setInterval(ccPresClock, 20000); window.scrollTo(0,0); }
+function ccPresentOff(){ if(!ccPres.on) return; ccPres.on=false; clearInterval(ccPres.clock); ccPres.clock=null; document.body.classList.remove('cc-present'); document.getElementById('ccPhead').hidden=true;
   try{ if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); else if(document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen(); }catch(e){} }
-document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('#ccPresentBtn,[data-ccp],[data-ccdot]'); if(!b) return;
-  if(b.id==='ccPresentBtn'){ ccPresentOn(); return; }
-  if(b.dataset.ccdot!==undefined){ ccPres.page=Number(b.dataset.ccdot); ccPresApply(); ccPresTimer(); return; }
-  const a=b.dataset.ccp; if(a==='exit') ccPresentOff(); else if(a==='next') ccPresGo(1); else if(a==='prev') ccPresGo(-1);
-  else if(a==='play'){ if(ccPres.all){ ccPres.all=false; ccPres.play=true; } else ccPres.play=!ccPres.play; ccPresApply(); ccPresTimer(); }
-  else if(a==='all'){ ccPres.all=!ccPres.all; ccPresApply(); ccPresTimer(); } });
-document.addEventListener('keydown', e=>{ if(!ccPres.on) return; if(e.key==='ArrowRight' || e.key==='PageDown'){ e.preventDefault(); ccPresGo(1); } else if(e.key==='ArrowLeft' || e.key==='PageUp'){ e.preventDefault(); ccPresGo(-1); }
-  else if(e.key===' '){ e.preventDefault(); ccPres.play=!ccPres.play; ccPresApply(); ccPresTimer(); } else if(e.key==='Escape' && !document.fullscreenElement){ ccPresentOff(); } });
+document.addEventListener('click', e=>{ const b=e.target.closest && e.target.closest('#ccPresentBtn,[data-ccp]'); if(!b) return; if(b.id==='ccPresentBtn') ccPresentOn(); else if(b.dataset.ccp==='exit') ccPresentOff(); });
+document.addEventListener('keydown', e=>{ if(ccPres.on && e.key==='Escape') ccPresentOff(); });
 document.addEventListener('fullscreenchange', ()=>{ if(ccPres.on && !document.fullscreenElement && ccPres.fs) ccPresentOff(); });
 
 function renderCommandCentre(entries, m, key){
@@ -20959,6 +20778,7 @@ function renderCommandCentre(entries, m, key){
   document.getElementById('ccLine').innerHTML = ccLineSvg(months, monthly.map(x=>x.manHours));
   document.getElementById('ccBars').innerHTML = ccBarSvg(months, monthly.map(x=>x.proactiveTotal));
   try{ renderCcAnalytics({key, division, project, months, monthly, m, prev, streak}); }catch(e){ console.warn('cc analytics', e); }   // Batch 161
+  try{ renderCcBottom({key, division, project, months, monthly}); }catch(e){ console.warn('cc bottom', e); }   // Batch 163
   // training compliance (Workforce → Training matrix, role-based) — follows the division / project in view
   const scopeWs=activeWorkers().filter(w=>(w.status||'active')==='active' && workerInScope(w, division, project));
   const gauge=(label, ws)=>{ const c=trainingComplianceFor(ws, 'opal'); if(!c.need) return null; const other=['client','internal'].map(k=>{ const x=trainingComplianceFor(ws, k); return x.need?`${trainingCatInfo(k).short} ${x.pct}%`:''; }).filter(Boolean).join(' · ');
@@ -23023,7 +22843,6 @@ document.addEventListener('DOMContentLoaded', ()=>{
       if(section==='comp'){ renderComp(); compRenderTop(); }   // Batch 84
       if(section==='schedule') msRender();   // Batch 119
       if(section==='isoready') isoReadyRender();   // Batch 160
-      if(section==='report' && typeof ldRender==='function') setTimeout(ldRender, 0);   // Batch 162
       if(section==='site'){ if(typeof msTodayRender==='function') msTodayRender(); tbtTodayRender(); if(typeof ptwTodayRender==='function') ptwTodayRender(); if(typeof plRender==='function') plRender(); }   // Batch 92 / 99 / 105
     });
   });
