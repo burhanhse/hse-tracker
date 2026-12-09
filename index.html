@@ -961,6 +961,27 @@ th.mx-cat-opal{box-shadow:inset 0 3px 0 var(--cat-1);} th.mx-cat-client{box-shad
 .rc-chip{display:inline-block; font-size:11.5px; padding:2px 8px; margin:2px 4px 2px 0; border-radius:999px; background:var(--muted-bg); color:var(--ink);} .rc-chip b{color:var(--ok);} .rc-chip.neg b{color:var(--danger);}
 .pc-tiles{display:grid; grid-template-columns:repeat(auto-fit, minmax(120px,1fr)); gap:8px; margin-bottom:10px;} .pc-tile{background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:8px 10px; display:flex; flex-direction:column; gap:2px;} .pc-tile strong{font-size:20px; color:var(--ink); font-variant-numeric:tabular-nums;}
 .ind-kinds .seg-btn.active .wsub{color:inherit; opacity:.75;}
+/* ---- Batch 165: site scoreboard fills the left column to the bottom ---- */
+#commandCentre > .cc-left{display:flex; flex-direction:column; gap:14px; min-width:0;}
+#commandCentre > *, #ccSites{min-width:0;}
+#ccSites{flex:1; display:flex; flex-direction:column;}
+.cc-sb-sum{display:flex; gap:8px; flex-wrap:wrap; padding:12px 14px 4px;}
+.cc-sb-pill{display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border:1px solid var(--line); border-radius:999px; font-size:12px; font-weight:600;}
+.cc-sb-pill i, .cc-sb-st i{width:8px; height:8px; border-radius:50%; background:var(--c); box-shadow:0 0 6px var(--c);}
+.cc-sb-pill.bad, .cc-sb-st.bad{--c:var(--danger);} .cc-sb-pill.warn, .cc-sb-st.warn{--c:var(--warn);} .cc-sb-pill.ok, .cc-sb-st.ok{--c:var(--ok);}
+.cc-sb-wrap{overflow-x:auto; padding:6px 14px 0; flex:1;}
+.cc-sb{width:100%; border-collapse:collapse; font-size:13px; min-width:640px;}
+.cc-sb th{text-align:right; font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-muted); padding:6px 8px; border-bottom:1px solid var(--line); white-space:nowrap;}
+.cc-sb td{text-align:right; padding:8px; border-bottom:1px solid var(--line); font-family:var(--font-num); white-space:nowrap;}
+.cc-sb th:first-child, .cc-sb td:first-child{text-align:left; font-family:var(--font-body); white-space:normal;}
+.cc-sb th:last-child, .cc-sb td:last-child{text-align:left;}
+.cc-sb tbody tr{cursor:pointer; transition:background .15s;} .cc-sb tbody tr:hover{background:var(--surface-2);}
+.cc-sb tfoot td{font-weight:700; border-bottom:none; border-top:2px solid var(--line);}
+.cc-sb-d{display:block; font-size:11px; color:var(--ink-muted); font-weight:400;} .cc-sb tfoot .cc-sb-d{display:inline; margin-left:6px;}
+.cc-sb-z{color:var(--ink-muted); opacity:.6;} .cc-sb-r{color:var(--danger); font-weight:700;} .cc-sb-a{color:var(--warn); font-weight:700;}
+.cc-sb-mh{position:relative; min-width:110px;} .cc-sb-mh span{position:relative; z-index:1;} .cc-sb-mh i{position:absolute; right:8px; bottom:3px; height:3px; border-radius:2px; background:var(--accent); opacity:.7; max-width:calc(100% - 16px);}
+.cc-sb-st{display:inline-flex; align-items:center; gap:6px; font-family:var(--font-body); font-size:12px; font-weight:600;}
+.cc-sb-key{margin:auto 0 0; padding:10px 14px 12px; font-size:11.5px;}
 /* ---- Batch 163: Command Centre bottom row (same look as the rest) ---- */
 .cc-bottom{grid-column:1/-1; display:grid; gap:14px;}
 .cc-brow{display:grid; gap:14px; align-items:stretch;} .cc-b3{grid-template-columns:repeat(3, minmax(0,1fr));} .cc-b2{grid-template-columns:repeat(2, minmax(0,1fr));}
@@ -1858,7 +1879,7 @@ label.ind-topic, .ind-ed label.hse-sig-file{flex-direction:row !important;} .ind
           <div class="cc-ph-l"><img src="logo.png" alt="" class="cc-ph-logo"><div><div class="cc-ph-t">HSE Performance Dashboard</div><div class="cc-ph-s" id="ccPhScope"></div></div></div>
           <div class="cc-ph-r"><span class="cc-ph-clock" id="ccPhClock"></span><button type="button" class="cc-pbtn cc-pexit" data-ccp="exit" title="Exit (Esc)">✕</button></div>
         </div>
-        <div class="cc-stack">
+        <div class="cc-stack cc-left">
           <div class="cc-panel">
             <div class="cc-title">Safety performance <small id="ccScope"></small><button type="button" class="btn btn-sm" id="ltiBaseEdit" hidden><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg> LTI record</button></div>
             <form class="lti-base" id="ltiBaseForm" hidden>
@@ -1885,6 +1906,7 @@ label.ind-topic, .ind-ed label.hse-sig-file{flex-direction:row !important;} .ind
             <div id="ccTargets"></div>
           </div>
           <div class="cc-panel" id="ccDriving"></div>
+          <div class="cc-panel" id="ccSites"></div>
         </div>
         <div class="cc-stack">
           <div class="cc-panel"><div class="cc-title">Safe man-hours <small>last 12 months</small></div><div class="cc-chart" id="ccLine"></div></div>
@@ -3278,7 +3300,7 @@ function startSettingsData(){
 /* Batch 31: an old copy of the tracker left open (another tab / phone) must not overwrite newer settings.
    1) Every few minutes the page checks whether a newer version is on GitHub → banner "Refresh".
    2) Settings forms remember the version they were opened on; if someone saved in between, the save is refused. */
-const APP_BUILD='b164';
+const APP_BUILD='b165';
 let appOutdated=false;
 // Batch 36: light version check — a tiny HEAD request (file fingerprint); the full page is downloaded only when it changed
 let _verTag=null, _verLast=0;
@@ -20637,7 +20659,7 @@ let ccDeltaWord='last month';
 function ccKpiCard(k){ return `<div class="cc-kpi ${k.st||''}" title="${esc(k.tip||'')}"><div class="cc-kpi-h"><span class="cc-kpi-i">${ic(k.icon)}</span><span class="cc-kpi-l">${esc(k.label)}</span></div>
   <div class="cc-kpi-v">${k.v}</div><div class="cc-kpi-s">${k.delta||''}<span>${esc(k.sub||'')}</span></div>${k.spark||''}</div>`; }
 let ccLastArgs=null;
-if(REG.obs){ const _o=REG.obs.onData; REG.obs.onData=()=>{ if(_o) _o(); if(ccLastArgs){ try{ renderCcAnalytics(ccLastArgs); renderCcBottom(ccLastArgs); }catch(e){} } }; }   // observations arrive after the dashboard was drawn
+if(REG.obs){ const _o=REG.obs.onData; REG.obs.onData=()=>{ if(_o) _o(); if(ccLastArgs){ try{ renderCcAnalytics(ccLastArgs); renderCcBottom(ccLastArgs); renderCcSites(ccLastArgs); }catch(e){} } }; }   // observations arrive after the dashboard was drawn
 /* ---- Batch 163: bottom row of the Command Centre — leading indicators, leading vs lagging by month, incidents by severity, pyramid, ratio gauge ---- */
 const CCB={b:'#3b8eea', a:'#1fbf86', o:'#f0743e', y:'#f2b01e', m:'#e87ba4', v:'#7b68ee', r:'#e5484d'};
 function ccbAxisLines(ax, y, L, R){ let g=''; for(let t=0;t<=ax.max+1e-9;t+=ax.step) g+=`<line x1="${L}" x2="${R}" y1="${y(t).toFixed(1)}" y2="${y(t).toFixed(1)}" stroke="var(--line)"/><text x="${L-6}" y="${(y(t)+3).toFixed(1)}" text-anchor="end" class="cc-axis">${ccFmtTick(Math.round(t))}</text>`; return g; }
@@ -20657,6 +20679,32 @@ function ccbDonut(items){ const tot=items.reduce((n,x)=>n+x.v,0), W=420, H=190, 
   return `<svg viewBox="0 0 ${W} ${H}" class="ccb-svg">${g}</svg>`; }
 function ccbGauge(val, color){ const W=420, H=170, cx=W/2, cy=H-18, r=128, rr=96, f=Math.max(0,Math.min(1,val/100)), a0=Math.PI, a1=Math.PI+f*Math.PI, p=(an,rd)=>`${(cx+rd*Math.cos(an)).toFixed(1)},${(cy+rd*Math.sin(an)).toFixed(1)}`;
   return `<svg viewBox="0 0 ${W} ${H}" class="ccb-svg"><path d="M${p(a0,r)} A${r},${r} 0 0 1 ${p(0,r)} L${p(0,rr)} A${rr},${rr} 0 0 0 ${p(a0,rr)} Z" fill="var(--line)"/>${f>0?`<path d="M${p(a0,r)} A${r},${r} 0 0 1 ${p(a1,r)} L${p(a1,rr)} A${rr},${rr} 0 0 0 ${p(a0,rr)} Z" fill="${color}"/>`:''}<text x="${cx-r+16}" y="${cy+14}" class="cc-axis" text-anchor="middle">0</text><text x="${cx+r-16}" y="${cy+14}" class="cc-axis" text-anchor="middle">100+</text></svg>`; }
+/* ---- Batch 165: Site scoreboard — one row per project for the period in view (fills the left column of the Command Centre) ---- */
+function renderCcSites(o){ const el=document.getElementById('ccSites'); if(!el) return; const {key, division, project}=o;
+  const acts=collectAllActions().filter(a=>a.status!=='Closed');
+  let S=activeSites().filter(s=>(division==='all' || (s.division||'Civil')===division) && (project==='all' || project===s.id));
+  let from, to; if(key.length===4){ from=key+'-01-01'; to=key+'-12-31'; } else { from=key+'-01'; to=key+'-31'; }
+  const INC=activeIncidents().filter(i=>{ const d=String(i.date||'').slice(0,10); return d>=from && d<=to; }), icl=(pid, re)=>INC.filter(i=>i.projectId===pid && re.test(i.injuryClass||'')).length;
+  // injuries: the incident register or the monthly log, whichever shows more (the same event is often in both)
+  const rows=S.map(s=>{ const m=computeReportMetrics(reportEntriesFor('all', key, s.id)), A=acts.filter(a=>a.projectId===s.id), od=A.filter(a=>complaintOverdueDays(a)).length, rec=Math.max((m.lti||0)+(m.mti||0), icl(s.id, /^(Lost time|Medical treatment|Restricted work|Fatality)/)), fac=Math.max(m.fac||0, icl(s.id, /^First aid/)), inj=rec+fac+(m.vehicleIncident||0);
+    const st=(rec||od)?'bad':((fac||m.vehicleIncident||(m.manHours>0 && !m.tbt))?'warn':'ok');
+    return {s, m, open:A.length, od, inj, rec, st, active:projectStatus(s)!=='Completed'}; }).filter(r=>r.active || r.m.manHours || r.inj || r.m.nearMiss || r.open)
+    .sort((a,b)=>({bad:0,warn:1,ok:2}[a.st]-{bad:0,warn:1,ok:2}[b.st]) || (b.m.manHours-a.m.manHours));
+  const MAX=8, shown=rows.slice(0,MAX), mh=Math.max(1,...rows.map(r=>r.m.manHours||0)), n=v=>v?Number(v).toLocaleString('en-GB'):'<span class="cc-sb-z">0</span>';
+  const cnt=k=>rows.filter(r=>r.st===k).length, tot=k=>rows.reduce((t,r)=>t+(Number(k(r))||0),0);
+  const lbl={bad:'Action needed', warn:'Watch', ok:'On track'};
+  el.innerHTML=`<div class="cc-title">Site scoreboard <small>${esc(periodLabel(key))} · ${rows.length} project${rows.length===1?'':'s'}</small></div>
+  ${rows.length?`<div class="cc-sb-sum"><span class="cc-sb-pill bad"><i></i>${cnt('bad')} action needed</span><span class="cc-sb-pill warn"><i></i>${cnt('warn')} watch</span><span class="cc-sb-pill ok"><i></i>${cnt('ok')} on track</span></div>
+  <div class="cc-sb-wrap"><table class="cc-sb"><thead><tr><th>Project</th><th>Man-hours</th><th>TBTs</th><th>Obs.</th><th>Near miss</th><th>Injuries</th><th>Open actions</th><th>Status</th></tr></thead><tbody>
+  ${shown.map(r=>`<tr data-sb="${esc(r.s.id)}"><td><b>${esc(r.s.siteName||'Unnamed project')}</b><span class="cc-sb-d">${esc(divLabel(r.s.division||'Civil'))}${r.active?'':' · completed'}</span></td>
+    <td class="cc-sb-mh"><span>${n(r.m.manHours)}</span><i style="width:${((r.m.manHours||0)/mh*100).toFixed(1)}%"></i></td><td>${n(r.m.tbt)}</td><td>${n(r.m.hseObservation)}</td><td>${n(r.m.nearMiss)}</td>
+    <td>${r.inj?`<span class="${r.rec?'cc-sb-r':'cc-sb-a'}">${r.inj}</span>`:n(0)}</td><td>${r.open?`${r.open}${r.od?` <span class="cc-sb-r">· ${r.od} overdue</span>`:''}`:n(0)}</td>
+    <td><span class="cc-sb-st ${r.st}"><i></i>${lbl[r.st]}</span></td></tr>`).join('')}
+  </tbody><tfoot><tr><td>Total${rows.length>MAX?` <span class="cc-sb-d">top ${MAX} of ${rows.length} shown</span>`:''}</td><td>${n(tot(r=>r.m.manHours))}</td><td>${n(tot(r=>r.m.tbt))}</td><td>${n(tot(r=>r.m.hseObservation))}</td><td>${n(tot(r=>r.m.nearMiss))}</td><td>${n(tot(r=>r.inj))}</td><td>${n(tot(r=>r.open))}</td><td></td></tr></tfoot></table></div>
+  <p class="cc-note cc-sb-key"><b>Action needed</b> = recordable injury (LTI / medical treatment) this period or an overdue action · <b>Watch</b> = first aid or vehicle incident, or man-hours with no toolbox talk logged · <b>On track</b> = none of these. Click a row to open the project.</p>`
+  :'<p class="cc-note">No projects in this view yet — add them under Projects.</p>'}`;
+  el.querySelectorAll('tr[data-sb]').forEach(tr=>tr.addEventListener('click', ()=>{ document.querySelector('.sidenav-btn[data-section="site"]').click(); openSiteDrawer(tr.dataset.sb); }));
+}
 function renderCcBottom(o){ const {key, division, project, months, monthly}=o, rec=x=>x.lti+x.mti, inc=x=>x.lti+x.mti+x.fac+x.nearMiss+(x.vehicleIncident||0), lab=months.map(ccMonthLabel);
   const lg=a=>`<div class="ccb-lgd">${a.map(([c,l])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join('')}</div>`;
   const li=document.getElementById('ccLead'); if(li) li.innerHTML=`<div class="cc-title">Leading indicators <small>last 12 months</small></div>${lg([[CCB.b,'Near misses'],[CCB.a,'Observations (BBS)'],[CCB.o,'Injuries (FAC + recordable)']])}<div class="cc-chart">${ccbLine(lab, [{c:CCB.b, vals:monthly.map(x=>x.nearMiss)},{c:CCB.a, vals:monthly.map(x=>x.hseObservation||0), dash:'6 3', fill:true},{c:CCB.o, vals:monthly.map(x=>rec(x)+x.fac), dash:'2 3'}])}</div>`;
@@ -20779,6 +20827,7 @@ function renderCommandCentre(entries, m, key){
   document.getElementById('ccBars').innerHTML = ccBarSvg(months, monthly.map(x=>x.proactiveTotal));
   try{ renderCcAnalytics({key, division, project, months, monthly, m, prev, streak}); }catch(e){ console.warn('cc analytics', e); }   // Batch 161
   try{ renderCcBottom({key, division, project, months, monthly}); }catch(e){ console.warn('cc bottom', e); }   // Batch 163
+  try{ renderCcSites({key, division, project}); }catch(e){ console.warn('cc sites', e); }   // Batch 165
   // training compliance (Workforce → Training matrix, role-based) — follows the division / project in view
   const scopeWs=activeWorkers().filter(w=>(w.status||'active')==='active' && workerInScope(w, division, project));
   const gauge=(label, ws)=>{ const c=trainingComplianceFor(ws, 'opal'); if(!c.need) return null; const other=['client','internal'].map(k=>{ const x=trainingComplianceFor(ws, k); return x.need?`${trainingCatInfo(k).short} ${x.pct}%`:''; }).filter(Boolean).join(' · ');
